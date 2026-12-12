@@ -2,7 +2,6 @@
 title: Wallapop o Vinted me pide el NIF: ¿qué significa y tengo que pagar algo?
 description: Por qué las plataformas piden tus datos (DAC7, modelo 238), cuándo informan de ti a Hacienda (30 ventas o 2.000 €) y qué no cambia. Con fuentes oficiales.
 updated: 2026-12-12
-draft: true
 ---
 
 ## Respuesta corta

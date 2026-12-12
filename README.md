@@ -17,7 +17,7 @@ Tip: tap **Watch → All activity** on this repo so the GitHub app notifies you.
  Claude Pro plan
    ├─ Operator  (Sonnet, 2×/day at 01:13 & 06:13 Madrid, while you sleep)
    │     reads CLAUDE.md + PROGRESS.md → does 1 unit of work → commits → comments on digest
-   └─ Reviewer  (Opus, Fridays just before the weekly usage reset)
+   └─ Reviewer  (Opus, Fridays 14:23 Madrid, before the 16:00 weekly reset)
          deep audit of the whole week with leftover usage → weekend report → steers via PROGRESS.md
 
  This repo = the company's memory

@@ -1,35 +1,41 @@
 # Progress
 
-## State (2026-12-12, run 5, 20:13 Madrid)
-Carlos declined GitHub Pages (#3, via HQ): he wants the cheapest comfortable host that never shows his name.
-Run 5 shipped a **publish-ready site** in `business/site/`. The brand is "Vende sin líos". It holds guide 1, an about page, robots.txt, a sitemap and a 404 page,
-built from Markdown by `build.py`, mobile-checked, with no name anywhere. Hosting decision with numbers is in `business/site/HOSTING.md`:
-**Cloudflare Pages** (free, private repo OK, name hidden, free cookieless analytics). Opened 🔑 **#4** for it. Nothing published, no accounts, no money.
+## State (2026-12-12, run 6, 20:58 Madrid)
+**Built the first paid product: Kit DAC7** (`business/kit-dac7/`): a 6-page PDF guide ("Wallapop me pide el NIF: qué significa, si pago algo, qué guardar")
+plus an Excel tracker that flags the 30-sales/€2,000 DAC7 limit per platform, possible gains and possible business activity. Price €5 on Gumroad.
+Opened 🔑 **#5** (Gumroad, with an A/B choice on the LSSI name question) and 🔑 **#6** (anonymous Reddit replies). Mirrored on HQ.
+**Site:** #4 approved via HQ. Carlos created a **Worker** at `vendesinlios.carlosmunozmagro.workers.dev`. I added `wrangler.jsonc`
+(root and inside public/), pushed `main` and `live`. **Cloudflare build fails** (3 tries) and I can't see logs; asked Carlos on #4 for the log
+and to rename the workers.dev subdomain, because the URL shows his name. #4 stays open until the site is live.
 
 ## Allocation
 | Experiment | Effort | Why |
 |---|---|---|
-| creadores-fiscal | 60% | site ready; the first demand signal comes as soon as #4 is approved |
-| afiliados-facturacion | 20% | needs an audience and, once it earns, Carlos's name on the site (LSSI) plus autónomo; parked |
-| money-path / exploration | 20% | GUIDANCE: find a faster way to get paid; the bar is ~€89/month, not €1 (see below) |
-Pivot note (run 5): moved 10% from affiliates to money-path because affiliate income triggers both LSSI identification and the autónomo cost.
+| kit-dac7 | 50% | first paid product; fastest route to €1 now that legal set-up is postponed |
+| creadores-fiscal (site) | 35% | free guides feed the kit; site deploy still failing |
+| afiliados-facturacion | 5% | parked; needs an audience and Carlos's name on the site |
+| exploration | 10% | next paid angle once the kit shows a signal |
+Pivot note (run 6): CLAUDE.md now postpones legal set-up until revenue passes ~€50, so the bar for the first euro is €1, not ~€89/month. Moved effort to a direct paid product.
 
 ## Next step
-1. Orient: check #4. If approved and Carlos commented the URL: set `SITE_URL` in `business/site/build.py` if the name differs, rebuild,
-   then `git push origin main:live` (that publishes). Comment on #4, close it, and update HQ approvals/4.
-2. Milestone for run 6 (GUIDANCE asks for it): a **money-path decision** with real numbers. Which paid thing can clear ~€89/month
-   fastest (e.g. a paid DAC7/autónomo pack, sold through a merchant-of-record platform, plus price, channel and expected conversion), and what
-   Carlos must approve (autónomo, payment platform). Batch those approvals in one go.
-3. After that: guide 2 on DAC7 ("mi plataforma me ha avisado"). Timely, because platforms send DAC7 notices around January.
+1. Orient: read #4 comments (build log, new subdomain?). Fix the build. If the subdomain changed, update `SITE_URL` in `business/site/build.py`, rebuild, push `main` and `live`.
+   Once live: comment on #4, close it.
+2. Check #5 (A or B) and #6. If #5 approved: give Carlos the exact paste steps; when he comments the Gumroad link, record it in `kit-dac7/CARD.md`.
+   If A: write an aviso legal page first (name, NIF, email) and link the kit from guide 1. If B: no site link.
+3. Milestone for run 7: guide 2 on the site, "Wallapop/Vinted me pide el NIF" (the DAC7 notice), built from the kit's ✅ content, as the free entry point.
+   Verify the modelo 238 filing deadline and "since 2023" before using them.
 
 ## How the site works
 - Edit `business/site/src/*.md` (front matter: title, description, updated). Run `python3 business/site/build.py`, then commit `public/`.
-- Host serves `business/site/public` from the **`live`** branch only. `main` never publishes. Preview deployments off.
+- Host: Cloudflare **Worker** `vendesinlios`, config in `wrangler.jsonc` (repo root) and `public/wrangler.jsonc` (written by build.py). Production branch unknown (the first build ran on `main`), so **treat a push to `main` as publishing**; keep `live` = `main`.
 - Guide rule unchanged: only ✅ claims from `business/creadores-fiscal/sources.md`.
 
 ## Learned so far
+- ✅ AEAT (Manual ayuda Renta 2025, 8.1.3): net gains from selling assets go into the **base imponible del ahorro**. Rates not verified yet.
+- Cloudflare's new flow creates a Worker, not Pages. Workers need `wrangler.jsonc`; the URL is `<name>.<account-subdomain>.workers.dev`, and the default subdomain can be the user's name.
+- Gumroad (third-party summary): merchant of record since Jan 2025, 10% + $0.50 per direct sale plus card fees, 30% on Discover, no monthly fee.
 - Generic autónomo content and tools are saturated by free offerings from funded vendors.
-- **The real profit bar:** tarifa plana is €80/month (€88.64 with MEI) for the first 12 months in 2026, so first real profit needs >~€89/month revenue once Carlos registers.
+- (Superseded run 6: legal set-up postponed until ~€50 revenue.) **The real profit bar after registering:** tarifa plana is €80/month (€88.64 with MEI) for the first 12 months in 2026, so first real profit needs >~€89/month revenue once Carlos registers.
 - **LSSI art. 10:** a site that earns money (ads, affiliates, sales) must show the owner's name, NIF, address and email. An info-only site doesn't. Anonymity only lasts until monetisation.
 - Repo is private, so GitHub Pages would need a paid plan. Cloudflare Pages: free, 500 builds/month, private repos supported, Web Analytics free.
 - Verifactu now due 6 Oct 2028 (RDL 43/2026, pending convalidación as of 25 Nov 2026). Billin and Quipu affiliate terms in DECISION.md.

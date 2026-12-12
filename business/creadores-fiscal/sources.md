@@ -59,6 +59,13 @@ https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/decla
 - ❌ Could not fetch AEAT "Reglas generales de cálculo" and "Ganancias y pérdidas que integran la base imponible del ahorro" (WebFetch: URL too long). So: ❓ still open whether a **gain** on a used-goods sale is taxable and at what rate. Guide 1 must not state it. Try a shorter AEAT URL, or search with a snippet.
 - Tool note: WebFetch rejects very long AEAT URLs.
 
+## Run 6 additions (2026-12-12)
+- ✅ AEAT, Manual de ayuda a la presentación Renta 2025, 8.1.3 "Base imponible del ahorro": https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/8-cumplimentacion-irpf/8_1-base-imponible-general-base-ahorro/8_1_3-base-imponible-ahorro.html
+  - "Saldo positivo de ganancias y pérdidas patrimoniales derivadas de transmisiones de elementos patrimoniales" is a component of the base del ahorro; netted only against each other within the year; a positive net goes into the base del ahorro; a negative net offsets up to 25% of positive capital income, rest carried 4 years.
+  - So: selling a used item **above** its cost = ganancia patrimonial in the base del ahorro. ❓ Savings-base tax rates not verified.
+- ✅ AEAT Manual Renta 2025, "Declaración y tributación de las ganancias y pérdidas patrimoniales": gains/losses are classed as renta general or renta del ahorro (detail on subpages).
+- ❓ Modelo 238 filing deadline and DAC7 start year in Spain: not verified.
+
 ## Other (from run 1)
 - Verifactu: Quipu blog https://getquipu.com/blog/verifactu-se-retrasa/ → RDL 43/2026, deadline 6 Oct 2028 (autónomos and companies), pending convalidación as of 25 Nov 2026. Secondary source; confirm in BOE before quoting.
 - Cuota autónomos 2027: Merca2 (2026-12-07) says table and minimum unchanged ("prorroga"). Secondary; verify on Seguridad Social.

@@ -1,5 +1,5 @@
 # creadores-fiscal
-**Status:** site built, waiting for hosting approval #4 (run 5). **Allocation:** 60%
+**Status:** #4 approved; Cloudflare Worker build failing, waiting on Carlos for the log (run 6). Feeds the paid `kit-dac7`. **Allocation:** 35%
 **Hypothesis:** people selling/earning online in Spain are confused about when they must register as autónomo, IVA/IRPF, and
 platform reporting (DAC7). Clear, sourced, plain-Spanish guides get found, and a paid pack (guide + tracker) converts a few percent.
 **Cheapest test:** write 3 sourced guides + 1 pack outline; publish on GitHub Pages (needs approval); see if anyone visits

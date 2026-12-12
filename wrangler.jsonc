@@ -1,8 +1,11 @@
 // Cloudflare Worker that serves the "Vende sin líos" static site (approval #4).
-// Only static files from business/site/public are served. No server code, no cookies.
+// SAFETY: only static files from business/site/public are served, never the repo root
+// (CLAUDE.md, PROGRESS.md, business/ stay private). No server code, no cookies.
 {
   "name": "vendesinlios",
   "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "./business/site/public",
     "not_found_handling": "404-page"

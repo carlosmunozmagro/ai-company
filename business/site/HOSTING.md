@@ -56,3 +56,25 @@ not €1. Any money experiment has to clear that bar, or reach it fast.
 - INCIBE, aviso legal (LSSI art. 10): https://www.incibe.es/empresas/blog/aviso-legal-parte-importante-tu-web
 - Vercel Hobby docs: https://vercel.com/docs/plans/hobby
 - Tarifa plana 2026: https://vivid.money/es-es/blog/tarifa-plana-autonomos-2026/
+
+## Update run 7 (2026-12-12): Carlos created a Cloudflare **Worker**, not a Pages project
+URL: `vendesinlios.carlosmunozmagro.workers.dev`. All builds so far failed; logs are only visible in his dashboard.
+
+**Why the name shows:** a Worker's URL is `<worker name>.<account subdomain>.workers.dev`, and the account subdomain defaulted to his username.
+**Fix (free, Cloudflare docs "workers.dev"):** Workers & Pages → **Change** next to **Your subdomain** → pick a neutral one (e.g. `vendesinlios`).
+The URL becomes `vendesinlios.vendesinlios.workers.dev`. Then set `SITE_URL` in `build.py`, rebuild, push.
+
+**Safety, so the repo root is never served:**
+- `wrangler.jsonc` at the repo root says `assets.directory = ./business/site/public`. `build.py` also writes `public/wrangler.jsonc` (directory `.`)
+  plus `.assetsignore`, so it's safe whether the build's root directory is `/` or `business/site/public`. Any other root = no config = the build fails (nothing served).
+- `preview_urls: false`: no extra preview URLs.
+- Workers Builds defaults: production branch **`main`**, deploy command `npx wrangler deploy`, non-production branches run `npx wrangler preview`.
+  Wanted: production branch **`live`**, non-production branch builds **off**, so a push to `main` publishes nothing.
+- Until Carlos confirms `live`, treat a push to `main` as publishing. New pages wait as `draft: true` (build.py skips them).
+
+**Build logs:** Worker → Deployments → View build history → the build (kept 90 days).
+**Common failure causes (Cloudflare "Troubleshooting builds"):** Worker name ≠ `name` in the config; no config in the root directory; stale API token;
+an odd value in Build/Deploy command (e.g. a folder path typed into "Deploy command").
+
+Sources: https://developers.cloudflare.com/workers/configuration/routing/workers-dev/ ·
+https://developers.cloudflare.com/workers/ci-cd/builds/configuration/ · https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/

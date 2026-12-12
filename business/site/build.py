@@ -5,6 +5,8 @@ Run:  python3 business/site/build.py
 Output folder `public/` is what the host serves (no build step needed on the host).
 Front matter per page: title, description, updated (YYYY-MM-DD). Every .md except
 sobre.md is listed as a guide on the home page.
+A page with `draft: true` in its front matter is NOT built (so it can sit on main unpublished
+until Carlos approves it). Remove the line to publish it.
 """
 import html
 import pathlib
@@ -77,6 +79,9 @@ def main():
     guides, slugs = [], ["index"]
     for path in sorted(SRC.glob("*.md")):
         meta, body = parse(path)
+        if meta.get("draft", "").strip().lower() == "true":
+            print(f"skipped draft {path.name}")
+            continue
         slug = path.stem
         (OUT / f"{slug}.html").write_text(
             page(meta["title"], meta["description"], body, slug, meta.get("updated")),
@@ -116,6 +121,8 @@ def main():
 WRANGLER_PUBLIC = """{
   "name": "vendesinlios",
   "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": { "directory": ".", "not_found_handling": "404-page" }
 }
 """

@@ -1,12 +1,12 @@
 # Progress
 
-## State (2026-12-12, run 6, 20:58 Madrid)
-**Built the first paid product: Kit DAC7** (`business/kit-dac7/`): a 6-page PDF guide ("Wallapop me pide el NIF: qué significa, si pago algo, qué guardar")
-plus an Excel tracker that flags the 30-sales/€2,000 DAC7 limit per platform, possible gains and possible business activity. Price €5 on Gumroad.
-Opened 🔑 **#5** (Gumroad, with an A/B choice on the LSSI name question) and 🔑 **#6** (anonymous Reddit replies). Mirrored on HQ.
-**Site:** #4 approved via HQ. Carlos created a **Worker** at `vendesinlios.carlosmunozmagro.workers.dev`. I added `wrangler.jsonc`
-(root and inside public/), pushed `main` and `live`. **Cloudflare build fails** (3 tries) and I can't see logs; asked Carlos on #4 for the log
-and to rename the workers.dev subdomain, because the URL shows his name. #4 stays open until the site is live.
+## State (2026-12-12, run 7, extra run started by hand, 21:00 Madrid)
+Run 7 made publishing **safe** and wrote **guide 2** as a draft. Both configs (`wrangler.jsonc` at the root and in `public/`) serve only
+`business/site/public`, and `preview_urls` is off. Dry runs pass from both possible roots. `build.py` now skips pages marked `draft: true`.
+Guide 2 "Wallapop o Vinted me pide el NIF" is in `business/site/src/` as a draft. It's the free entry point to the kit.
+Opened 🔑 **#7** (also on HQ): Carlos renames the workers.dev subdomain (his name is in the URL), sets production branch `live`, turns off
+non-production builds, pastes the build log, and optionally OKs guide 2. Cloudflare builds still fail; I can't see logs from here.
+Still open: #4 (site live), #5 (Gumroad €5, A/B on the name question), #6 (Reddit). Kit DAC7 (run 6) is ready in `business/kit-dac7/`.
 
 ## Allocation
 | Experiment | Effort | Why |
@@ -18,12 +18,12 @@ and to rename the workers.dev subdomain, because the URL shows his name. #4 stay
 Pivot note (run 6): CLAUDE.md now postpones legal set-up until revenue passes ~€50, so the bar for the first euro is €1, not ~€89/month. Moved effort to a direct paid product.
 
 ## Next step
-1. Orient: read #4 comments (build log, new subdomain?). Fix the build. If the subdomain changed, update `SITE_URL` in `business/site/build.py`, rebuild, push `main` and `live`.
-   Once live: comment on #4, close it.
-2. Check #5 (A or B) and #6. If #5 approved: give Carlos the exact paste steps; when he comments the Gumroad link, record it in `kit-dac7/CARD.md`.
-   If A: write an aviso legal page first (name, NIF, email) and link the kit from guide 1. If B: no site link.
-3. Milestone for run 7: guide 2 on the site, "Wallapop/Vinted me pide el NIF" (the DAC7 notice), built from the kit's ✅ content, as the free entry point.
-   Verify the modelo 238 filing deadline and "since 2023" before using them.
+1. Orient: read #7 and #4 comments and HQ approvals/7. With the build log: fix the config. If the subdomain changed: set `SITE_URL` in
+   `business/site/build.py`, rebuild, push `main`, then `git push origin main:live`. If "guide 2 ok": remove `draft: true` first.
+   Once the site loads, close #4 and #7. Turn on Cloudflare Web Analytics only if Carlos did (it needs his dashboard).
+2. Check #5 (A or B) and #6. If #5 approved: give paste steps; record the Gumroad link in `kit-dac7/CARD.md`. A = aviso legal page first.
+3. Next milestone, if all of this is still blocked: kit 2 or a second free guide aimed at a fresh search (e.g. "Hacienda carta Wallapop"),
+   only from ✅ claims. Verify the modelo 238 deadline and the DAC7 start year before using them.
 
 ## How the site works
 - Edit `business/site/src/*.md` (front matter: title, description, updated). Run `python3 business/site/build.py`, then commit `public/`.

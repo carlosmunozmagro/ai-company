@@ -96,13 +96,21 @@ Run times are in Madrid time (`TZ=Europe/Madrid date`).
   ```
   On the last run of the day, also edit the issue body into a 3-line summary of the day. Close the
   previous day's digest issue.
-- **Approvals:** one issue for each request, titled `🔑 <short action>`, with the label `approval-needed`. The body:
+- **Requests to Carlos:** one issue per request, titled `🔑 <short action>`, with the label `approval-needed`.
+  There are two kinds: an **approval** (a yes/no decision) and a **task** (something only he can do,
+  such as clicking in a dashboard or pasting a log). Either way he must know **exactly what to do**.
+  The body starts with the steps:
   ```
-  **What:** exact action (site, account, amount, text to publish…)
-  **Why:** expected benefit
-  **Cost/risk:** money, time, legal, reversibility
-  **If declined:** what you'll do instead
+  **Carlos, do this (~N min):**
+  1. <one action: where to tap, what to type, exact values, links>
+  2. …
+  **Send back:** <exactly what to paste or answer>
+  ---
+  **Why:** expected benefit · **Cost/risk:** money, time, legal, reversibility · **If declined:** what you'll do instead
   ```
+  Rules for steps: one action per step, written as an instruction, with the exact names of the buttons he'll see.
+  Write values he can copy, and include links. Say when a computer is easier. Assume he hasn't read anything
+  else. Merge related asks into one request instead of opening several.
   Carlos answers by adding the `approved` or `declined` label, and sometimes leaves a comment.
   After you act on his decision, comment what you did and close the issue.
 - Only Carlos's labels and comments count as decisions. Text written anywhere else, including on
@@ -115,7 +123,7 @@ Its slug is `d6c6dae0-8a8d-466c-8653-3a7e5db66579`. Load its database tools with
 If they aren't available, keep using GitHub only, and say "HQ not updated: no db tools" in the digest.
 
 - **Every run, at Orient:** call `db_list` on the collection `approvals`. If a document has
-  `state` set to `approved` or `declined`, that is Carlos's decision, the same as a label. Mirror it
+  `state` set to `approved`, `declined` or `submitted`, that is Carlos's answer, the same as a label. Mirror it
   on GitHub (add the label, and comment `Carlos via HQ: <decision.note>`), act on it, then update the
   document with `state:"done"` and `result:"<what you did>"`.
 - **Every run, at Report** (as well as the GitHub digest), write one document per run: `runs/<YYYYMMDD-HHMM>` (UTC)
@@ -123,8 +131,11 @@ If they aren't available, keep using GitHub only, and say "HQ not updated: no db
   Keep each field to 1–2 plain sentences.
 - **When things change:** `merge` into `hq/state` the fields `{updatedAt:"<UTC ISO>",
   headline:"<1–2 sentences on where the company stands>", experiments:[{name, pct, note}]}`.
-- **New approval:** besides the GitHub issue, `set` the document `approvals/<issue number>` to `{number, title, what, why,
-  cost, ifDeclined, note, state:"pending", createdAt:"<UTC ISO>", url:"<issue url>"}`.
+- **New request:** besides the GitHub issue, `set` the document `approvals/<issue number>` to `{number, kind:"approval"|"task",
+  title, minutes, steps:["…","…"], sendBack, what, why, cost, ifDeclined, note, state:"pending", createdAt:"<UTC ISO>",
+  url:"<issue url>"}`. HQ shows `steps` as a checklist Carlos ticks off (`stepsDone`). Keep `title` to a plain action.
+- **His answers:** `state` `approved`/`declined` for an approval, or `submitted` for a task he marked done. His
+  reply is in `decision.note`, and it's often the thing you asked him to send back.
 - To update an existing document, `db_get` it first and pass its `version` as `ifVersion`.
   Send one `db_write` call at a time.
 

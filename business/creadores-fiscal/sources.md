@@ -53,6 +53,12 @@ https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/decla
   - ✅ OSS (ventanilla única) is optional, from 1 Jul 2021.
   - ❓ Registration/filing steps: use https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/OSS_sellers.pdf (found, not read). Not needed for guide 1.
 
+## Run 4 additions (2026-12-12, hand-started run)
+- ✅ Seguridad Social, Afiliación page https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/Afiliacion/10548/32825?changeLanguage=es : RETA covers workers over 18 who "de forma habitual, personal y directa" carry out an economic activity "a título lucrativo", without an employment contract. (Page cites no article for this definition; art. 305 LGSS comes from the gestores summary.) Primary source now exists for the four criteria.
+- ✅ AEAT Manual Renta 2025, "Concepto de rendimientos de actividades económicas" https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c06-rendimientos-actividades-economicas-cuestiones-generales/concepto-rendimientos-actividades-economicas.html : an economic activity is "la ordenación por cuenta propia de medios de producción y de recursos humanos o de uno de ambos" in order to take part in producing or distributing goods or services (art. 27.1 Ley IRPF). Page says nothing about habitualidad or how it applies to resale.
+- ❌ Could not fetch AEAT "Reglas generales de cálculo" and "Ganancias y pérdidas que integran la base imponible del ahorro" (WebFetch: URL too long). So: ❓ still open whether a **gain** on a used-goods sale is taxable and at what rate. Guide 1 must not state it. Try a shorter AEAT URL, or search with a snippet.
+- Tool note: WebFetch rejects very long AEAT URLs.
+
 ## Other (from run 1)
 - Verifactu: Quipu blog https://getquipu.com/blog/verifactu-se-retrasa/ → RDL 43/2026, deadline 6 Oct 2028 (autónomos and companies), pending convalidación as of 25 Nov 2026. Secondary source; confirm in BOE before quoting.
 - Cuota autónomos 2027: Merca2 (2026-12-07) says table and minimum unchanged ("prorroga"). Secondary; verify on Seguridad Social.
@@ -62,8 +68,8 @@ https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/decla
 - BOE "biblioteca_juridica" blocks WebFetch (robots.txt). AEAT sede pages fetch fine.
 - WebSearch with `allowed_domains` on AEAT/BOE gives official hits quickly.
 
-## To verify next (ordered, after run 3)
-1. IRPF: gain on second-hand sale taxable? Where the line to "actividad económica" sits (AEAT manual, rendimientos de actividades económicas, concepto de actividad).
-2. Seguridad Social page on when RETA registration is required (primary, to back up the secondary STS 941/2025 summary).
-3. Re-read the AEAT DAC7 sellers page directly to confirm quoted wording.
-4. OSS_sellers.pdf (only needed for the digital-sellers guide).
+## To verify next (ordered, after run 4)
+1. IRPF: is a gain on a used-goods sale taxable (ganancia patrimonial, base del ahorro) and the exact rule/rates; line between one-off sale and business (resale of things bought to sell).
+2. Re-read the AEAT DAC7 sellers page directly to confirm quoted wording.
+3. Primary text of STS 941/2025 (CENDOJ).
+4. OSS_sellers.pdf (digital-sellers guide only).

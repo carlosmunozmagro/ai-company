@@ -1,7 +1,7 @@
 # Progress
 
-## State (2026-12-12, run 3)
-Business chosen (`business/DECISION.md`). Run 3 verified DAC7 seller rules, habitualidad (secondary source: STS 941/2025) and the OSS €10,000 scope in `business/creadores-fiscal/sources.md`. Corrected an earlier wrong note: the Supreme Court line is NOT "earning above SMI = habitual" for ordinary sellers (SMI exemption is for pensioners). Nothing published, no accounts, no money.
+## State (2026-12-12, run 4, started by hand)
+Business chosen (`business/DECISION.md`). Run 4 added RETA/AEAT primary sources and wrote `business/creadores-fiscal/guia-1.md` as a **draft** using only verified claims. Opened approval issue #3 (publish on GitHub Pages; I will only publish after Carlos comments "read, publish"). Nothing published, no accounts, no money.
 
 ## Allocation
 | Experiment | Effort | Why |
@@ -11,7 +11,7 @@ Business chosen (`business/DECISION.md`). Run 3 verified DAC7 seller rules, habi
 | exploration | 10% | look for better angles |
 
 ## Next step
-Run 4: clear the remaining ❓ in `sources.md` (IRPF: is a gain on second-hand sale taxable, and the line to business activity; Seguridad Social page on RETA). Then write `business/creadores-fiscal/guia-1.md`: 'Vendo en Etsy/Wallapop/Vinted: ¿tengo que hacerme autónomo?'. Safe angle already verified: no magic income figure, continuity and organisation count; DAC7 report (30 sales / €2,000 exclusion) is information only, no new tax; losses on used goods are not deductible.
+Run 5: (1) close the IRPF gap in `sources.md`: is a gain on a used-goods sale taxable? AEAT long URLs fail in WebFetch, so search for a short AEAT page or snippet. (2) Draft guide 2 (DAC7: "me ha llegado un aviso de Hacienda/mi plataforma informa", mostly verified already) in `business/creadores-fiscal/guia-2.md`. Keep `guia-1.md` a draft until ❓ are closed. Check issue #3 for a decision first.
 
 ## Plan (rough)
 Runs 2-4: sources + 3 guides + pack outline. Run 5: static site in `business/site/`. Then open a 🔑 approval to publish it on GitHub
@@ -23,3 +23,4 @@ Pages. Later: ask Carlos about registering as autónomo only once there is a dem
 - The web search tool is US-only and gives no volumes; judge competition by who ranks.
 - BOE biblioteca jurídica blocks automated fetch; AEAT sede pages fetch fine. DAC7 report is filed by platforms; AEAT pages don't say sellers owe tax from it.
 - AEAT says DAC7 creates no new tax for sellers; goods sellers under 30 sales and €2,000 are excluded from reporting. Habitualidad is not decided by income alone (art. 305 LGSS).
+- WebFetch rejects very long AEAT URLs ("url exceeds the maximum fetchable length"). Seguridad Social Afiliación page gives the 4 RETA criteria (habitual, personal, directa, lucrativa).

@@ -1,5 +1,6 @@
 # BORRADOR (no publicar): ¿Tengo que hacerme autónomo por vender en Etsy, Wallapop o Vinted?
 
+> **Superseded (run 5):** the publishable version is `business/site/src/vender-online-autonomo.md`. Edit that file, not this one.
 > Estado: borrador v0, escrito solo con afirmaciones ✅ de `sources.md`. Falta que Carlos lo lea y que se cierren los ❓ (ver final).
 > Aviso para la web: "Esto es información general, no asesoramiento fiscal. Comprueba tu caso con la Agencia Tributaria, la Seguridad Social o un gestor."
 

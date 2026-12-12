@@ -8,7 +8,7 @@ Carlos watches, learns and approves. The agents do everything else.
 |---|---|---|
 | `digest` | One issue per day. Every agent run adds a comment, including runs that got nothing done. | Read it. Comment if you want to steer. |
 | `approval-needed` | Something the agent can't do without you (spending, accounts, publishing). | Add the `approved` or `declined` label. Optionally comment. |
-| `weekly-review` | Sunday's honest outside review, with a scorecard and a lesson. | Read it. It also says whether the schedule is too heavy. |
+| `weekly-review` | 🧭 Weekend report, written Friday: an audit, a scorecard, what worked and what didn't, and a lesson. | Read it over the weekend and answer the approvals it lists. |
 
 Tip: tap **Watch → All activity** on this repo so the GitHub app notifies you.
 
@@ -17,12 +17,12 @@ Tip: tap **Watch → All activity** on this repo so the GitHub app notifies you.
  Claude Pro plan
    ├─ Operator  (Sonnet, 2×/day at 01:13 & 06:13 Madrid, while you sleep)
    │     reads CLAUDE.md + PROGRESS.md → does 1 unit of work → commits → comments on digest
-   └─ Reviewer  (Opus, Sundays 03:37 Madrid)
-         reads REVIEWER.md + the week → scorecard → steers via PROGRESS.md
+   └─ Reviewer  (Opus, Fridays just before the weekly usage reset)
+         deep audit of the whole week with leftover usage → weekend report → steers via PROGRESS.md
 
  This repo = the company's memory
    CLAUDE.md     operator's manual (goal + hard limits; everything else is its choice)
-   REVIEWER.md   reviewer's brief
+   REVIEWER.md   Friday deep-review brief
    PROGRESS.md   handoff note between runs (each run starts with no memory)
    business/     everything the operator builds
    reviews/      weekly reviews
@@ -31,8 +31,9 @@ Tip: tap **Watch → All activity** on this repo so the GitHub app notifies you.
 ## Why it's built this way (Anthropic's agent guidance)
 - **Simple first:** one worker and one judge. Add more agents only when the logs show a need.
 - **A goal, not a script:** the operator picks the business and the method. The only fixed rules are the hard limits.
-- **A portfolio, not one bet:** the operator can run parallel experiments, pivot, or kill ideas. It tracks an effort-allocation table in PROGRESS.md, and every Sunday the reviewer, acting as the orchestrator, moves effort toward whatever has the best evidence.
+- **A portfolio, not one bet:** the operator can run parallel experiments, pivot, or kill ideas. It tracks an effort-allocation table in PROGRESS.md, and every Friday the reviewer, acting as the orchestrator, moves effort toward whatever has the best evidence.
 - **Memory lives in files:** every run reads and updates PROGRESS.md and git, because each session starts blank.
+- **Spending is proposed, never done:** agents can suggest paid tools, domains, ads or a bank link as approval issues. Carlos decides.
 - **A separate judge:** an agent grading its own work is too kind, so the reviewer is a different run with a sceptical role.
 
 ## Budget

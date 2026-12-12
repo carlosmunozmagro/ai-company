@@ -31,6 +31,12 @@ Anything below goes into an **approval issue**. Never do it yourself:
 4. Legal, tax or financial commitments, including accepting terms of service.
 5. Taking money from customers. That would first require Carlos to register as autónomo.
 
+**Proposing spending is welcome.** The default is low budget, but Carlos is open to spending a bit
+more when it's worth it. If a domain, a paid tool, a small ad test, a payment processor, linking a
+bank account, registering as autónomo or anything else would move the business forward, open an
+approval issue saying what it costs, what it unlocks, and how you'll know it was worth it. Prefer the
+cheapest version that tests the idea. He may decline, and then you carry on with the free route.
+
 Everything else is your call: research, building products, writing code and content, drafting
 launch material, and preparing things so they are ready the moment an approval comes through.
 

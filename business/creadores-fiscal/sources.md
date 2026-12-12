@@ -25,6 +25,34 @@ Rule: nothing goes into a guide unless it is marked ✅ here. ❓ = from my memo
   - ✅ Since 1 Jul 2021 one EU-wide **€10,000** threshold for distance sales of goods; above it VAT is due in the buyer's country, and OSS (ventanilla única) lets the seller report/pay it.
   - ❓ Digital services/products to consumers: that page doesn't cover it. Use the AEAT OSS guide: https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Guia_ventanilla_unica.pdf (found, not read).
 
+## Run 3 additions (2026-12-12)
+### DAC7: what sellers see (✅ AEAT FAQ "DAC 7: Información para los vendedores")
+https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-238-decl_____informacion-parte-operadores-plataformas/preguntas-frecuentes/dac-7-informacion-vendedores.html
+- ✅ Individuals give the platform: name, address, NIF, VAT number if any, date of birth.
+- ✅ Platform reports to AEAT, per quarter: total amount collected and number of operations, plus fees/withholdings, country of residence, financial account id.
+- ✅ Goods sellers excluded if they have "menos de treinta actividades pertinentes" AND total collected does not exceed €2,000. The platform decides whether to apply it.
+- ✅ AEAT says the rule is not "la recaudación de un nuevo impuesto" and that "no existen cambios en las obligaciones tributarias ya existentes para los vendedores". So being reported creates no new tax by itself. (This closes the "reported ≠ taxed" gap, but note: it also means ordinary rules still apply.)
+- Caveat: fetched via a tool that returned a stored copy; wording quoted from that summary. Re-check the exact wording on the page before quoting in a published guide.
+
+### Habitualidad / RETA (✅ secondary, ❓ primary)
+- Source: Consejo General de Colegios de Gestores Administrativos, news summary of **STS 941/2025, 10 Jul 2025**: https://www.consejogestores.org/noticias/cuando-debe-darse-de-alta-en-el-reta-un-autonomo-con-ingresos-bajos-el-tribunal-supremo-lo-aclara/
+  - ✅ (secondary) Habitualidad = continuous, organised activity for profit; "no se mide solo por la cifra de ingresos". Basis: art. 305 LGSS.
+  - ✅ (secondary) Earning below the SMI does NOT automatically exempt someone from RETA. The SMI-based exemption in that ruling concerns **pensioners** (art. 213.4 LGSS): no need to register if net annual income does not exceed SMI. Compare net income, not gross billing. SMI 2025 = €16,576/year (that page).
+  - ❓ Primary text of STS 941/2025 not read. Do not give an income figure as "the limit" for non-pensioners. Do not cite SMI 2026/2027 figure until checked.
+  - ⚠️ Correction to run 2: the "Supreme Court: habitualidad = earning above the SMI" idea in my notes is NOT what the ruling says for ordinary sellers.
+  - ❓ Still open: any official (Seguridad Social) statement on occasional sales of used goods. Safe wording for guide: "no hay una cifra mágica; cuenta la continuidad y organización".
+
+### IRPF on occasional sales (✅ partial)
+- AEAT Manual Renta 2025, "Pérdidas patrimoniales que no se computan": https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/ganancias-perdidas-patrimoniales-que-no-bi/perdidas-patrimoniales-que-no-se-tales.html
+  - ✅ Loss of value from normal use of durable goods is not a computable loss ("no se computarán por ser debidas al consumo..."). Example: car bought at €15,000, sold at €4,800 market value = no tax loss.
+  - ❓ Not found on any page read: that a gain on second-hand goods is taxable as ganancia patrimonial, and the line between one-off sale and business activity (reselling new/bought-to-resell goods). Needs the AEAT manual chapter on ganancias patrimoniales (general rules) and on actividades económicas.
+
+### OSS / IVA €10,000 (✅ partial)
+- AEAT Manual IVA 2021, "Nuevo régimen de tributación de las ventas a distancia y ampliación de la ventanilla única": https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2021/capitulo-1-novedades-destacar-2021/nuevo-reg-tributac-ventas-distancia-unica.html
+  - ✅ The €10,000 (VAT excluded) limit covers both intra-EU distance sales of goods AND telecom/broadcasting/electronic services to consumers. Applies to businesses established in a single member state. Below it, taxed in the home state; above, in the consumer's state. Can opt for destination taxation earlier.
+  - ✅ OSS (ventanilla única) is optional, from 1 Jul 2021.
+  - ❓ Registration/filing steps: use https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/OSS_sellers.pdf (found, not read). Not needed for guide 1.
+
 ## Other (from run 1)
 - Verifactu: Quipu blog https://getquipu.com/blog/verifactu-se-retrasa/ → RDL 43/2026, deadline 6 Oct 2028 (autónomos and companies), pending convalidación as of 25 Nov 2026. Secondary source; confirm in BOE before quoting.
 - Cuota autónomos 2027: Merca2 (2026-12-07) says table and minimum unchanged ("prorroga"). Secondary; verify on Seguridad Social.
@@ -34,8 +62,8 @@ Rule: nothing goes into a guide unless it is marked ✅ here. ❓ = from my memo
 - BOE "biblioteca_juridica" blocks WebFetch (robots.txt). AEAT sede pages fetch fine.
 - WebSearch with `allowed_domains` on AEAT/BOE gives official hits quickly.
 
-## To verify next (ordered)
-1. AEAT "DAC 7: Información para los vendedores": seller data and small-seller exclusion.
-2. Habitualidad: Ley 20/2007 art. 1 + the Supreme Court line on SMI.
-3. IRPF for occasional sales (second-hand goods at a loss = no gain; new goods resold = business). Source: AEAT Renta manual.
-4. OSS guide for digital services to EU consumers.
+## To verify next (ordered, after run 3)
+1. IRPF: gain on second-hand sale taxable? Where the line to "actividad económica" sits (AEAT manual, rendimientos de actividades económicas, concepto de actividad).
+2. Seguridad Social page on when RETA registration is required (primary, to back up the secondary STS 941/2025 summary).
+3. Re-read the AEAT DAC7 sellers page directly to confirm quoted wording.
+4. OSS_sellers.pdf (only needed for the digital-sellers guide).

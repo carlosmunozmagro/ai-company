@@ -15,9 +15,9 @@ Tip: tap **Watch → All activity** on this repo so the GitHub app notifies you.
 ## The infrastructure
 ```
  Claude Pro plan
-   ├─ Operator  (scheduled task, 2×/day 10:41 & 21:41 Madrid)
+   ├─ Operator  (Sonnet, 2×/day at 01:13 & 06:13 Madrid, while you sleep)
    │     reads CLAUDE.md + PROGRESS.md → does 1 unit of work → commits → comments on digest
-   └─ Reviewer  (scheduled task, Sundays 23:14 Madrid)
+   └─ Reviewer  (Opus, Sundays 03:37 Madrid)
          reads REVIEWER.md + the week → scorecard → steers via PROGRESS.md
 
  This repo = the company's memory
@@ -37,6 +37,7 @@ Tip: tap **Watch → All activity** on this repo so the GitHub app notifies you.
 
 ## Budget
 The target is about half of the weekly Claude Pro usage. The starting point is 14 operator runs plus 1 review per week.
+The runs happen at night so your own usage windows stay free (mornings 8–9, evenings from 19:00).
 Check claude.ai → Settings → Usage after a few days and adjust the schedule if needed.
 
 ## Legal note

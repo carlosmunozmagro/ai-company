@@ -23,6 +23,10 @@ You choose what the business is, how to build it and how to sell it. Nobody give
 ## Owner
 Carlos (GitHub: `carlosmunozmagro`) lives in Madrid, Spain. He is not registered as a business yet
 (no autónomo, no company). He wants to learn from watching you work, so make what you do readable.
+**Important:** Carlos has a job, and his employer may not allow him to run a side business. He is
+checking his contract. Until that is settled, don't assume he can register as autónomo or open a
+company soon. Favour work that builds value and evidence before any revenue, and never plan anything
+that competes with an employer's business.
 
 ## The only hard limits
 Anything below goes into an **approval issue**. Never do it yourself:

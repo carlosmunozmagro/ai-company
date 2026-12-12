@@ -26,6 +26,7 @@ Tip: tap **Watch → All activity** on this repo so the GitHub app notifies you.
  This repo = the company's memory
    CLAUDE.md     operator's manual (goal + hard limits; everything else is its choice)
    REVIEWER.md   Friday deep-review brief
+   GUIDANCE.md   the reviewer's steering (strategy, priorities); big changes need your approval
    PROGRESS.md   handoff note between runs (each run starts with no memory)
    business/     everything the operator builds
    reviews/      weekly reviews

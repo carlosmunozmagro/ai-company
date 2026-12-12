@@ -16,8 +16,9 @@ You choose what the business is, how to build it and how to sell it. Nobody give
 - You can pivot, merge experiments, restart, or try something completely different whenever you
   think it's smart. When you pivot, write one line on why in PROGRESS.md so nothing is forgotten.
 - Before you kill an idea, check whether it could feed another experiment (content, code, audience).
-- The weekly reviewer acts as the orchestrator. It may reassign effort between experiments.
-  Follow its `## Reviewer says` notes unless you have new evidence; if you disagree, say so in the digest.
+- The Friday reviewer acts as the orchestrator. It writes its steering in **`GUIDANCE.md`**: strategy,
+  priorities and standing instructions. Read it every run, right after this file, and follow it unless you
+  have new evidence. If you disagree, say so in the digest. You don't edit GUIDANCE.md yourself.
 
 ## Owner
 Carlos (GitHub: `carlosmunozmagro`) lives in Madrid, Spain. He is not registered as a business yet

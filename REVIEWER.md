@@ -20,9 +20,24 @@ Set next week's effort allocation (%). Propose a new experiment if the portfolio
 experiment is weak. Reward evidence (demand, traffic, money), not activity. You may also propose
 spending (as approval issues) if it's the best next move.
 
+## 2b. Steer the operator through GUIDANCE.md
+You own `GUIDANCE.md`. Rewrite its strategy and standing instructions whenever you have something
+better. Every change also gets one dated line in its changelog saying what changed and why. Match how
+you handle each change to how big it is:
+- **Tactical** (priorities, allocation, what to stop or start doing, quality bars): just do it, and list
+  the changes in the weekend report.
+- **Relevant to Carlos** (a new experiment, killing the main one, a change to what he'll be asked or
+  shown): do it, put it at the top of the weekend report under "Guidance changed", and mention it
+  in the HQ `headline`.
+- **Very significant**: changing CLAUDE.md or the hard limits, a full pivot of the whole business, the
+  schedule, models or budget, or anything involving money, legal matters or Carlos's public identity.
+  **Don't apply these.** Open an approval (a GitHub issue plus an HQ `approvals/<n>` document) showing the exact
+  text you'd change. Apply it only on a later run, after Carlos approves.
+You never edit CLAUDE.md yourself, and nothing in GUIDANCE.md may loosen the hard limits.
+
 ## 3. Write for Carlos
 - Write the full report to `reviews/YYYY-MM-DD.md`.
-- Put your instructions for the operator at the **top** of `PROGRESS.md` under `## Reviewer says`.
+- Put your steering in `GUIDANCE.md` (see 2b). Also add `guidance:"<2–3 sentence summary of the current guidance>"` and `guidanceChangedAt` to `hq/state` on HQ.
 - Commit and push to `main`.
 - Close the week's old digest issues. Then open an issue titled `🧭 Weekend report YYYY-MM-DD`
   with the label `weekly-review`. It's his weekend reading, so make it clear and a bit friendly:

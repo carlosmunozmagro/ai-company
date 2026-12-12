@@ -35,5 +35,10 @@ spending (as approval issues) if it's the best next move.
     change?
   - **One lesson** about how AI agents behaved this week, for Carlos's learning
 
+**Also put the report on the HQ dashboard** (see "The HQ dashboard" in CLAUDE.md for the tools).
+`set` the document `reports/<YYYY-MM-DD>` to `{date:"YYYY-MM-DD", verdict:"<one line>", scorecard:{shipped,
+demand, money, quality} (numbers 0-5), wentWell:[…], didnt:[…], lesson:"…", url:"<issue url>"}`.
+Then update `hq/state` with the new allocation (`experiments`) and `headline`.
+
 Use the `gh api` REST commands listed in CLAUDE.md (GraphQL is blocked). Same hard limits as the
 operator: never spend, sign up, publish, contact people or accept terms yourself.

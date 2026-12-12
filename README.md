@@ -3,7 +3,10 @@
 This is an experiment: a business run almost entirely by AI agents on a Claude Pro plan.
 Carlos watches, learns and approves. The agents do everything else.
 
-## What you check (all in the Issues tab of the GitHub app)
+## Your main screen: AI Company HQ
+The dashboard at https://claude.ai/artifact/TXFW5J1c91RTRdUwH3jTct (pinned in your Claude sidebar) shows approvals you can approve or decline, every run, the effort split and the weekend report. GitHub Issues below keep the full record.
+
+## The record (Issues tab of the GitHub app)
 | Label | What it is | What you do |
 |---|---|---|
 | `digest` | One issue per day. Every agent run adds a comment, including runs that got nothing done. | Read it. Comment if you want to steer. |

@@ -106,7 +106,19 @@ def main():
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
+    # Cloudflare Worker config inside public/ too, in case the Worker's root directory is set to
+    # business/site/public. .assetsignore keeps these two files from being served.
+    (OUT / "wrangler.jsonc").write_text(WRANGLER_PUBLIC)
+    (OUT / ".assetsignore").write_text("wrangler.jsonc\n.assetsignore\n.wrangler\n")
     print(f"built {len(slugs)} pages into {OUT}")
+
+
+WRANGLER_PUBLIC = """{
+  "name": "vendesinlios",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": ".", "not_found_handling": "404-page" }
+}
+"""
 
 
 if __name__ == "__main__":

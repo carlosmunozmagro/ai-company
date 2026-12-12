@@ -2,12 +2,9 @@
 // Only static files from business/site/public are served. No server code, no cookies.
 {
   "name": "vendesinlios",
-  "compatibility_date": "2026-12-01",
-  "workers_dev": true,
-  "preview_urls": false,
+  "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./business/site/public",
-    "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "not_found_handling": "404-page"
   }
 }

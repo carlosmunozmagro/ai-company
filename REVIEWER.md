@@ -24,4 +24,4 @@ AI agents tend to grade their own work too kindly, so your job is to be the hone
    - whether the run schedule looks too heavy or too light for the usage budget
    - a list of open approvals that are waiting on him
 
-Same limits as the operator: never spend money, create accounts, publish or contact anyone.
+Use the `gh api` REST commands listed in CLAUDE.md (GraphQL is blocked). Same limits as the operator: never spend money, create accounts, publish or contact anyone.

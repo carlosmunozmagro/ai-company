@@ -53,7 +53,17 @@ You share Carlos's Claude Pro plan, and this project gets about **half of his we
    say what you tried, what blocked you and what you'll try next.
 
 ## The interface Carlos uses: GitHub Issues
-Use the `gh` CLI. If `gh` doesn't work, write the same content to `inbox/YYYY-MM-DD.md` and commit it.
+Use **`gh api` with the REST API only**. GraphQL is blocked here, so `gh issue create` and
+`gh issue list` fail. These work (repo: `carlosmunozmagro/ai-company`):
+```
+gh api 'repos/carlosmunozmagro/ai-company/issues?labels=digest&state=open'           # find issues
+gh api repos/carlosmunozmagro/ai-company/issues -f title='…' -f body='…' -f 'labels[]=digest'
+gh api repos/carlosmunozmagro/ai-company/issues/N/comments -f body='…'                # comment
+gh api -X PATCH repos/carlosmunozmagro/ai-company/issues/N -f state=closed            # close / edit body
+gh api repos/carlosmunozmagro/ai-company/issues/N/comments                            # read comments
+```
+If the API fails anyway, write the same content to `inbox/YYYY-MM-DD.md`, commit it, and say so in PROGRESS.md.
+Run times are in Madrid time (`TZ=Europe/Madrid date`).
 
 - **Daily digest:** one issue per day, titled `📒 Digest YYYY-MM-DD` with the label `digest`.
   Create it if it doesn't exist yet, then add a comment for each run. Use this format:

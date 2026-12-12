@@ -31,6 +31,7 @@ Tip: tap **Watch → All activity** on this repo so the GitHub app notifies you.
 ## Why it's built this way (Anthropic's agent guidance)
 - **Simple first:** one worker and one judge. Add more agents only when the logs show a need.
 - **A goal, not a script:** the operator picks the business and the method. The only fixed rules are the hard limits.
+- **A portfolio, not one bet:** the operator can run parallel experiments, pivot, or kill ideas. It tracks an effort-allocation table in PROGRESS.md, and every Sunday the reviewer, acting as the orchestrator, moves effort toward whatever has the best evidence.
 - **Memory lives in files:** every run reads and updates PROGRESS.md and git, because each session starts blank.
 - **A separate judge:** an agent grading its own work is too kind, so the reviewer is a different run with a sceptical role.
 

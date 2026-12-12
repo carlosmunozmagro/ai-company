@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://vendesinlios.carlosmunozmagro.workers.dev/sitemap.xml
+Sitemap: https://vendesinlios.haplio.workers.dev/sitemap.xml

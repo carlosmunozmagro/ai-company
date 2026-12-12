@@ -16,7 +16,7 @@ import shutil
 import markdown
 
 SITE_NAME = "Vende sin líos"
-SITE_URL = "https://vendesinlios.carlosmunozmagro.workers.dev"  # change if the host/name changes (e.g. after renaming the workers.dev subdomain)
+SITE_URL = "https://vendesinlios.haplio.workers.dev"  # Worker <name>.<account subdomain>.workers.dev; subdomain renamed to haplio (run 7)
 ROOT = pathlib.Path(__file__).parent
 SRC, OUT = ROOT / "src", ROOT / "public"
 DISCLAIMER = ("Información general, no asesoramiento fiscal ni legal. "

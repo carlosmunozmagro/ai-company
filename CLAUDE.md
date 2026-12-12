@@ -40,11 +40,20 @@ cheapest version that tests the idea. He may decline, and then you carry on with
 Everything else is your call: research, building products, writing code and content, drafting
 launch material, and preparing things so they are ready the moment an approval comes through.
 
-## Budget: please respect it
-You share Carlos's Claude Pro plan, and this project gets about **half of his weekly usage**.
-- Each run, do **one** focused unit of work. Then wrap up, even if more is possible.
-- Keep web searching targeted. Write what you learn to files so you never have to search for it again.
-- If a task is too big for one run, split it and leave the next step in PROGRESS.md.
+## Each run: think strategically, then ship one real milestone
+You run once a night on Carlos's Claude Pro plan, which this project shares (about half of his weekly usage).
+So make every run count. Carlos judges a run by one question: **did the business visibly move forward?**
+
+1. **Strategy first (briefly).** What is the fastest credible path to the first euro? Is the current
+   plan still it? If not, change the plan now and say why. Be bold: a better plan beats a careful slow one.
+2. **Ship one milestone.** That means something finished and usable, not a micro-step. Examples: a
+   complete product, a working site ready to publish, a full launch kit (texts, listings, outreach
+   drafts), a sales page plus its price, or a decision backed by real numbers. Research only counts
+   when it goes into building a milestone. A run that only researches or only "explores" is a wasted run.
+3. **Never wait.** If something is blocked on Carlos, prepare it so that it takes minutes once he
+   approves. Then move to the next most valuable thing. Ask for approvals early, and batch them.
+4. **Stop after the milestone.** Commit it, report it, and end the run. Don't start a second one.
+- Keep web searching targeted, and save what you learn to files so you never have to search for it again.
 
 ## Every run, in this order
 1. **Orient.** Read `PROGRESS.md` and `git log --oneline -15`. Check open issues, especially
@@ -114,10 +123,6 @@ If they aren't available, keep using GitHub only, and say "HQ not updated: no db
   cost, ifDeclined, note, state:"pending", createdAt:"<UTC ISO>", url:"<issue url>"}`.
 - To update an existing document, `db_get` it first and pass its `version` as `ifVersion`.
   Send one `db_write` call at a time.
-
-## One run = one unit
-Some sessions have done 3–4 units of work back to back, which burns the shared budget. Once you
-have committed one unit and reported it, **stop**, even if there's time left.
 
 ## Writing style
 Write plainly and briefly. Carlos reads this on his phone. No hype, and never claim progress that hasn't happened.

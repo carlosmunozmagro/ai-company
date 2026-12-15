@@ -159,10 +159,21 @@
     goForm(ev.k === 'jornada' ? 'jornada' : 'curso', ev.title);
   });
 
+  function showErr(el, on) {
+    const err = $('#e-' + el.id); if (!err) return;
+    err.hidden = !on; el.setAttribute('aria-invalid', String(on));
+    if (on) el.setAttribute('aria-describedby', err.id); else el.removeAttribute('aria-describedby');
+    el.closest('.field, .check')?.classList.toggle('is-bad', on);
+  }
+  ['f-name', 'f-org', 'f-mail', 'f-ok'].forEach(id => { const el = $('#' + id); el.addEventListener(id === 'f-ok' ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') showErr(el, false); }); });
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     $('#msg-ok').classList.remove('is-on'); $('#msg-warn').classList.remove('is-on');
-    if (!form.reportValidity()) return;
+    const bad = [['f-name', el => el.value.trim()], ['f-org', el => el.value.trim()], ['f-mail', el => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())], ['f-ok', el => el.checked]]
+      .filter(([id, ok]) => { const el = $('#' + id), good = ok(el); showErr(el, !good); return !good; });
+    if (bad.length) { $('#' + bad[0][0]).focus(); return; }
+    if ($('#f-web').value) { $('#msg-ok').classList.add('is-on'); form.reset(); return; }
     const endpoint = form.dataset.endpoint;
     if (!endpoint) { $('#msg-warn').classList.add('is-on'); return; }
     const btn = form.querySelector('button[type="submit"]');
@@ -206,7 +217,7 @@
     $('#r-prof-t').textContent = PROF[lvl][1];
     $('#r-title').textContent = `Tu ruta: ${who.toLowerCase()} en ${tx}.`;
     $('#r-list').innerHTML = items.slice(0, 4).map(([b, r]) => `<li><b>${esc(b)}</b>${esc(r)}</li>`).join('');
-    route = { tipo: v.need === 'learn' && sem ? 'curso' : 'asesoramiento', act: v.need === 'learn' && sem ? sem.title : '', tech: t,
+    route = { tipo: v.need === 'learn' && sem ? 'curso' : 'asesoramiento', act: sem ? sem.title : '', tech: t, prof: PROF[lvl][0],
       msg: `Perfil ${PROF[lvl][0]} · ${who} · ${TECH[t]} · ${dForm.querySelector('input[name="stage"]:checked').dataset.long} · ${dForm.querySelector('input[name="need"]:checked').dataset.long}` };
     if (t !== root.dataset.focus) setFocus(t);
   };
@@ -222,7 +233,27 @@
     e.preventDefault();
     goForm(route.tipo, route.act, route.msg);
     $('#f-tech').value = route.tech;
+    const chip = $('#route-chip');
+    chip.textContent = `Ruta del diagnóstico · Perfil ${route.prof} · ${TECH[route.tech]}`;
+    chip.hidden = false;
   });
+
+  /* ── Legal texts (provisional, pending legal review) ── */
+  const LEGAL = {
+    aviso: ['Aviso legal', ['Titular del sitio: PONS IP, S.A., con domicilio en Glorieta de Rubén Darío 4, 28010 Madrid.', 'Madrid Territorio WAIQ es una actividad de PONS IP como Entidad de Enlace de la Innovación Tecnológica de la Comunidad de Madrid, cofinanciada por la Comunidad de Madrid y por el Fondo Europeo de Desarrollo Regional (FEDER).', 'Los contenidos de esta web tienen carácter informativo y no constituyen asesoramiento jurídico. Las fechas y cifras del programa son previsiones y pueden cambiar.', 'Las marcas y logotipos de las entidades citadas pertenecen a sus titulares.']],
+    privacidad: ['Política de privacidad', ['Responsable: PONS IP, S.A., Glorieta de Rubén Darío 4, 28010 Madrid.', 'Finalidad: gestionar tu solicitud de asesoramiento, formación o participación en jornadas, y comunicarte información sobre el programa Madrid Territorio WAIQ.', 'Legitimación: tu consentimiento, que puedes retirar en cualquier momento.', 'Destinatarios: no se ceden datos a terceros, salvo a la Comunidad de Madrid y a los organismos que gestionan los fondos FEDER, a efectos de justificación de la ayuda, y cuando exista una obligación legal.', 'Conservación: mientras dure el programa y, después, durante los plazos legales de justificación de la ayuda.', 'Derechos: puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad dirigiéndote al responsable, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).', 'El diagnóstico de esta web se calcula en tu navegador: tus respuestas no se envían ni se guardan.']],
+    cookies: ['Cookies', ['Esta web no utiliza cookies de seguimiento, analítica ni publicidad.', 'Solo guarda en tu navegador la tecnología que eliges (Web3, IA o cuántica) para mostrarte la página adaptada en tu próxima visita. Puedes borrarla desde la configuración de tu navegador.']],
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-legal]'); if (!a) return;
+    e.preventDefault();
+    const [t, body] = LEGAL[a.dataset.legal];
+    $('#dlg-m').textContent = 'Información legal · Versión provisional';
+    $('#dlg-t').textContent = t;
+    $('#dlg-b').innerHTML = body.map(p => `<p>${esc(p)}</p>`).join('');
+    if (dlg.showModal) dlg.showModal();
+  });
+  $('#year').textContent = Math.max(2026, new Date().getFullYear());
 
   /* ── Header, menu, reveals ───────────────────────── */
   const bar = $('#bar'), stage = $('#stage');

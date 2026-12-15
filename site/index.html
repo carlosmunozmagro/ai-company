@@ -9,7 +9,11 @@
 <meta property="og:title" content="Madrid Territorio WAIQ">
 <meta property="og:description" content="Web3, IA y cuántica, con la propiedad intelectual protegida desde Madrid. Servicios gratuitos para empresas, investigadores y startups.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://magrocm.github.io/ai-company/">
+<meta property="og:image" content="https://magrocm.github.io/ai-company/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -73,7 +77,7 @@
         </div>
       </div>
 
-      <div class="beat beat--say" data-win="0.2 0.4">
+      <div class="beat beat--say" data-win="0.16 0.4">
         <h2>Tres tecnologías que están cambiando las reglas a la vez.</h2>
         <p>Cada una tiene su propio marco legal, sus plazos y sus oportunidades.</p>
       </div>
@@ -214,7 +218,7 @@
         </form>
         <aside class="result" id="result" aria-live="polite">
           <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <div class="result__p"><b id="r-prof">Perfil ?</b><span id="r-prof-t">Responde las preguntas</span></div>
+          <div class="result__p"><b id="r-prof">Tu perfil</b><span id="r-prof-t">Responde las cuatro preguntas</span></div>
           <h3 id="r-title">Tu ruta aparecerá aquí.</h3>
           <ul id="r-list"><li>Elige una opción en cada pregunta. Tus respuestas no salen de tu navegador.</li></ul>
           <div><a class="btn btn--light" id="r-go" href="#inscripcion">Inscríbete con esta ruta</a></div>
@@ -272,12 +276,9 @@
     </div>
   </section>
 
-  <section class="sec sec--white" id="cifras">
+  <section class="sec sec--band" id="cifras" aria-labelledby="cifras-t">
     <div class="wrap">
-      <div class="sec__head reveal">
-        <span class="label">Objetivos 2027–2028</span>
-        <h2>Lo que nos hemos comprometido a conseguir.</h2>
-      </div>
+      <p class="band__head reveal"><span class="label" id="cifras-t">Objetivos 2027–2028</span><span>Lo que nos hemos comprometido a conseguir.</span></p>
       <div class="goals reveal">
         <div class="goal"><b data-n="2440">2.440</b><span>destinatarios directos</span></div>
         <div class="goal"><b data-n="16">16</b><span>jornadas sectoriales</span></div>
@@ -339,6 +340,8 @@
         </ol>
       </div>
       <form class="form reveal" id="join-form" method="post" action="" data-endpoint="" novalidate>
+        <p class="route-chip full" id="route-chip" hidden></p>
+        <div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
         <div class="field full"><span id="lbl-kind" class="sr">Tipo de solicitud</span>
           <div class="track track--light" data-track role="radiogroup" aria-labelledby="lbl-kind">
             <label><input type="radio" name="tipo" value="asesoramiento" checked><span>Asesoramiento</span></label>
@@ -346,15 +349,17 @@
             <label><input type="radio" name="tipo" value="jornada"><span>Jornada</span></label>
           </div>
         </div>
-        <div class="field"><label for="f-name">Nombre y apellidos</label><input id="f-name" name="nombre" autocomplete="name" required></div>
-        <div class="field"><label for="f-org">Empresa o entidad</label><input id="f-org" name="entidad" autocomplete="organization" required></div>
-        <div class="field"><label for="f-mail">Correo electrónico</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-name">Nombre y apellidos</label><input id="f-name" name="nombre" autocomplete="name" required><small class="err" id="e-f-name" hidden>Escribe tu nombre y apellidos.</small></div>
+        <div class="field"><label for="f-org">Empresa o entidad</label><input id="f-org" name="entidad" autocomplete="organization" required><small class="err" id="e-f-org" hidden>Indica tu empresa o entidad.</small></div>
+        <div class="field"><label for="f-mail">Correo electrónico</label><input id="f-mail" name="email" type="email" autocomplete="email" required><small class="err" id="e-f-mail" hidden>Escribe un correo válido, por ejemplo nombre@empresa.es.</small></div>
         <div class="field"><label for="f-role">Cargo</label><input id="f-role" name="cargo" autocomplete="organization-title"></div>
         <div class="field"><label for="f-tech">Tecnología</label><select id="f-tech" name="tecnologia"><option value="all">Varias</option><option value="web3">Web3 e identidad</option><option value="ia">Inteligencia artificial</option><option value="q">Cuántica</option></select></div>
         <div class="field"><label for="f-act">Actividad</label><select id="f-act" name="actividad"><option value="">Ninguna en concreto</option></select></div>
         <div class="field full"><label for="f-msg">Tu situación en una frase</label><textarea id="f-msg" name="mensaje"></textarea></div>
-        <label class="check full"><input type="checkbox" name="privacidad" required><span>Acepto la <a href="#privacidad">política de privacidad</a> y el tratamiento de mis datos para gestionar esta solicitud.</span></label>
+        <label class="check full"><input type="checkbox" name="privacidad" id="f-ok" required><span>Acepto la <a href="#privacidad" data-legal="privacidad">política de privacidad</a> y el tratamiento de mis datos para gestionar esta solicitud.</span></label>
+        <small class="err full" id="e-f-ok" hidden>Necesitamos tu consentimiento para gestionar la solicitud.</small>
         <div class="full"><button class="btn btn--solid" type="submit">Enviar solicitud</button></div>
+        <p class="rgpd full"><b>Información básica sobre protección de datos.</b> Responsable: PONS IP, S.A. Finalidad: gestionar tu solicitud y tu participación en el programa. Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros, salvo a la Comunidad de Madrid para justificar la ayuda y por obligación legal. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad. Más información en la <a href="#privacidad" data-legal="privacidad">política de privacidad</a>.</p>
         <p class="msg msg--ok" id="msg-ok" role="status">Solicitud recibida. Te escribiremos para confirmar.</p>
         <p class="msg msg--warn" id="msg-warn" role="status">Formulario aún no conectado: esta versión de vista previa no envía datos. Tus respuestas no se han guardado.</p>
       </form>
@@ -379,7 +384,7 @@
       <img src="assets/logos/comunidad-madrid.webp" width="268" height="360" alt="Comunidad de Madrid">
       <p>Entidad de Enlace de la Innovación Tecnológica de la Comunidad de Madrid. Actividad cofinanciada por la Comunidad de Madrid y por el Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa FEDER 2021-2027. Proyecto impulsado por PONS IP, entidad gestora de Territorio WAIQ.</p>
     </div>
-    <div class="legal"><span>© 2027 PONS IP, S.A.</span><a href="#aviso-legal" id="aviso-legal">Aviso legal</a><a href="#privacidad" id="privacidad">Privacidad</a><a href="#cookies" id="cookies">Cookies</a><span>Esta web no usa cookies de seguimiento.</span></div>
+    <div class="legal"><span>© <span id="year">2026</span> PONS IP, S.A.</span><a href="#aviso-legal" data-legal="aviso">Aviso legal</a><a href="#privacidad" data-legal="privacidad">Privacidad</a><a href="#cookies" data-legal="cookies">Cookies</a><span>Esta web no usa cookies de seguimiento.</span></div>
   </div>
 </footer>
 

@@ -95,7 +95,7 @@ p { margin: 0; text-wrap: pretty; }
 
 @media (max-width: 1100px) { .nav { display: none; } .menu-btn { display: inline-flex; align-items: center; } .bar .focus { display: none; } .bar .btn--solid { display: none; } }
 @media (max-width: 1100px) {
-  .nav.is-open { display: flex; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); color: var(--ink); padding: 8px var(--gutter) 20px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .nav.is-open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); color: var(--ink); padding: 8px var(--gutter) 20px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
   .nav.is-open a { padding: 14px 0; border-bottom: 1px solid var(--line); opacity: 1; font-size: 17px; }
   .dock { display: flex; position: fixed; z-index: 49; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(14,18,24,.86); color: var(--on-dark); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,0,0,.3); max-width: calc(100vw - 24px); }
   .dock button { padding: 0 11px; min-height: 40px; }
@@ -377,7 +377,7 @@ dialog::backdrop { background: rgba(7,10,16,.6); backdrop-filter: blur(4px); }
   .brand__n { font-size: 15px; }
   .brand__m { font-size: 9.5px; }
   .brand__p { font-size: 11px; }
-  .nav.is-open { top: 62px; }
+  .nav.is-open { top: 100%; }
   .menu-btn { min-height: 40px; height: 40px; align-self: center; }
   .brand { height: 62px; }
   /* Technology selector: second header row once past the opening */
@@ -435,3 +435,24 @@ dialog::backdrop { background: rgba(7,10,16,.6); backdrop-filter: blur(4px); }
 .agenda-tools .track { flex: 0 1 auto; }
 @media (max-width: 560px) { .agenda-tools .track { flex: 1 1 100%; } .track--fit { grid-auto-columns: auto; overflow: visible; } .track--fit button { padding: 0 6px; } }
 @media (prefers-reduced-motion: reduce) { .track__thumb { transition: opacity .2s; } }
+
+/* ── Round 3: review fixes ── */
+@media (max-width: 760px) { .sec { padding-block: 64px; } .sec__head { margin-bottom: 32px; } }
+/* Objectives as a compact night band that breaks the rhythm of the paper sections */
+.sec--band { background: var(--night); color: var(--on-dark); padding-block: clamp(48px, 6vw, 84px);
+  background-image: radial-gradient(60% 120% at 85% 0%, color-mix(in oklab, var(--acc) 22%, transparent), transparent 70%); }
+.band__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0 0 26px; color: var(--on-dark-soft); font-size: 15px; }
+.sec--band .goals { border-top-color: var(--line-dark); }
+.sec--band .goal + .goal { border-left-color: var(--line-dark); }
+.sec--band .goal span { color: var(--on-dark-soft); }
+@media (max-width: 900px) { .sec--band .goal, .sec--band .goal + .goal { border-bottom-color: var(--line-dark); } }
+/* Form: carried route, inline errors, honeypot, GDPR first layer */
+.route-chip { justify-self: start; margin: 0; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--acc); background: color-mix(in oklab, var(--acc) 10%, #fff); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--acc) 35%, transparent); }
+.route-chip[hidden] { display: none; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.err { color: #A3122A; font-size: 13.5px; font-weight: 500; }
+.err[hidden] { display: none; }
+.is-bad input, .is-bad textarea { border-color: #C8102E; box-shadow: 0 0 0 3px rgba(200,16,46,.12); }
+.rgpd { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+.rgpd a, .check a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.dlg .dlg { padding: 0; }

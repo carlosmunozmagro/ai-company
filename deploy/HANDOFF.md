@@ -22,7 +22,19 @@ The form at `#inscripcion` posts nothing until it has an endpoint. In `index.htm
 `data-endpoint="https://…"` on `<form id="join-form">` to a service that accepts a POST of form data
 (e.g. an internal API, Microsoft Forms/Power Automate HTTP trigger, or similar) and returns 2xx.
 Add that host to the CSP `connect-src`. Until then the form tells visitors it is not connected.
-Also pending: the Aviso legal, Privacidad and Cookies pages (links exist in the footer).
+The POST is `multipart/form-data` (browser `FormData`) with `Accept: application/json`. Fields:
+`tipo` (asesoramiento | curso | jornada), `nombre`*, `entidad`*, `email`*, `cargo`, `tecnologia`
+(all | web3 | ia | q), `actividad` (activity title or empty), `mensaje`, `privacidad`* (= "on"),
+and `web` — a honeypot that must be empty (discard the submission if it is filled).
+(* required; the page validates them before sending.) Any 2xx response counts as success. If the
+endpoint is on another origin it must allow CORS from the site's domain.
+
+## Legal texts and sharing
+Aviso legal, Privacidad and Cookies open as provisional texts in a dialog (`LEGAL` in `js/site.js`),
+and a first-layer data-protection notice sits under the form. Have Legal/DPO review and replace them
+(add the DPO contact address).
+`og:url` and `og:image` in `index.html` point to the preview domain (magrocm.github.io/ai-company):
+replace them with the final corporate URL so link previews work on LinkedIn and other networks.
 
 ## Caching
 `/assets/` and `/vendor/` can be cached long-term. `index.html` should not be cached long-term.

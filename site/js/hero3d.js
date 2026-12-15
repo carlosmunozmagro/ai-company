@@ -285,7 +285,7 @@ function start() {
 
     const heroOff = 1 - ss(0.12, 0.34, p);
     const endLift = ss(0.7, 0.86, p);
-    if (portrait) { group.position.set(0, 0.95 * heroOff + 0.75 * endLift + 0.7 * split, 0); group.scale.setScalar(0.92 + 0.12 * endLift); }
+    if (portrait) { group.position.set(0, 1.12 * heroOff + 0.75 * endLift + 0.7 * split, 0); group.scale.setScalar(0.86 + 0.18 * endLift); }
     else { group.position.set(1.25 * heroOff, 0.28 * endLift, 0); group.scale.setScalar(1.08 + 0.1 * endLift - 0.1 * split); }
 
     const cy = (portrait ? 0.35 : 0.6) * (1 - front);

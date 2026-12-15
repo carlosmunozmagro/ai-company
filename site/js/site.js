@@ -35,6 +35,29 @@
     { t: ['web3'], cat: 'Identidad digital', date: 'Junio 2026', title: 'Identidad descentralizada y eIDAS 2.0', excerpt: 'Credenciales que controlas tú. Qué son DID y VC, y cómo encajan en el marco europeo de identidad digital.', body: ['Las identidades descentralizadas (DID) permiten a una persona u organización identificarse sin depender de un proveedor central. Las credenciales verificables (VC) son certificados digitales firmados que puedes presentar cuando te los pidan.', 'El marco europeo eIDAS 2.0 impulsa carteras de identidad digital para ciudadanos y empresas, y abre la puerta a usar estas tecnologías con garantías jurídicas.', 'Para una empresa, la pregunta clave es qué parte de su proceso de verificación puede pasar a un modelo descentralizado y qué activos digitales necesita proteger con su estrategia de PI.'] }
   ];
 
+  /* ── Tracks: segmented controls with a sliding thumb ── */
+  const tracks = $$('[data-track]');
+  function syncTrack(tr) {
+    const on = tr.querySelector('input:checked') || tr.querySelector('[aria-pressed="true"]');
+    const th = tr.querySelector('.track__thumb');
+    if (!th) return;
+    const item = on && (on.closest('label') || on);
+    tr.classList.toggle('has-sel', !!item);
+    tr.dataset.sel = on ? (on.value || on.dataset.f || on.dataset.k || '') : '';
+    if (!item || !item.offsetWidth) return;
+    th.style.width = item.offsetWidth + 'px';
+    th.style.transform = `translateX(${item.offsetLeft}px)`;
+  }
+  function syncTracks() { tracks.forEach(syncTrack); }
+  tracks.forEach(tr => {
+    const th = document.createElement('i'); th.className = 'track__thumb'; th.setAttribute('aria-hidden', 'true');
+    tr.prepend(th); tr.classList.add('is-live');
+    tr.addEventListener('change', () => syncTrack(tr));
+    tr.addEventListener('click', () => requestAnimationFrame(() => syncTrack(tr)));
+    if ('ResizeObserver' in window) new ResizeObserver(() => syncTrack(tr)).observe(tr);
+  });
+  if (document.fonts) document.fonts.ready.then(syncTracks);
+
   /* ── Agenda ──────────────────────────────────────── */
   let kind = 'all';
   const evBox = $('#events');
@@ -92,7 +115,7 @@
     root.dataset.focus = f;
     $$('.focus button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
     $$('.tech').forEach(t => t.classList.toggle('is-sel', t.dataset.t === f));
-    applyAgenda(); applyReads();
+    applyAgenda(); applyReads(); syncTracks();
     if (!opts.keepForm) $('#f-tech').value = f;
     try { localStorage.setItem('waiq-focus', f); } catch (e) {}
     window.dispatchEvent(new CustomEvent('waiq:focus', { detail: f }));
@@ -126,6 +149,7 @@
     fillActs();
     if (act) actSel.value = act;
     if (msg != null) $('#f-msg').value = msg;
+    syncTracks();
     $('#inscripcion').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduce ? 0 : 700);
   };
@@ -146,7 +170,7 @@
     try {
       const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(res.status);
-      $('#msg-ok').classList.add('is-on'); form.reset(); fillActs();
+      $('#msg-ok').classList.add('is-on'); form.reset(); fillActs(); syncTracks();
     } catch (err) {
       $('#msg-warn').textContent = 'No se ha podido enviar. Inténtalo de nuevo en unos minutos.';
       $('#msg-warn').classList.add('is-on');
@@ -183,10 +207,16 @@
     $('#r-title').textContent = `Tu ruta: ${who.toLowerCase()} en ${tx}.`;
     $('#r-list').innerHTML = items.slice(0, 4).map(([b, r]) => `<li><b>${esc(b)}</b>${esc(r)}</li>`).join('');
     route = { tipo: v.need === 'learn' && sem ? 'curso' : 'asesoramiento', act: v.need === 'learn' && sem ? sem.title : '', tech: t,
-      msg: `Perfil ${PROF[lvl][0]} · ${who} · ${TECH[t]} · ${dForm.querySelector(`input[name="stage"]:checked + span`).textContent} · ${dForm.querySelector(`input[name="need"]:checked + span`).textContent}` };
+      msg: `Perfil ${PROF[lvl][0]} · ${who} · ${TECH[t]} · ${dForm.querySelector('input[name="stage"]:checked').dataset.long} · ${dForm.querySelector('input[name="need"]:checked').dataset.long}` };
     if (t !== root.dataset.focus) setFocus(t);
   };
-  dForm.addEventListener('change', diagnose);
+  dForm.addEventListener('change', () => {
+    const had = !!route;
+    diagnose();
+    if (!had && route && matchMedia('(max-width: 900px)').matches) {
+      setTimeout(() => $('#result').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), reduce ? 0 : 260);
+    }
+  });
   $('#r-go').addEventListener('click', e => {
     if (!route) return;
     e.preventDefault();

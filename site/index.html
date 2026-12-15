@@ -42,7 +42,7 @@
       <a href="#pilotos">Pilotos</a>
       <a href="#red">Red</a>
     </nav>
-    <div class="focus" role="group" aria-label="Elige tu tecnología">
+    <div class="focus" data-track role="group" aria-label="Elige tu tecnología">
       <button type="button" data-f="all" aria-pressed="true">Todas</button>
       <button type="button" data-f="web3" aria-pressed="false">Web3</button>
       <button type="button" data-f="ia" aria-pressed="false">IA</button>
@@ -188,28 +188,28 @@
       </div>
       <div class="diag">
         <form class="diag__q" id="diag-form">
-          <div class="q"><fieldset><legend>¿Quién eres?</legend><div class="opts">
-            <label><input type="radio" name="who" value="startup"><span>Startup</span></label>
-            <label><input type="radio" name="who" value="pyme"><span>Pyme</span></label>
-            <label><input type="radio" name="who" value="empresa"><span>Empresa en crecimiento</span></label>
-            <label><input type="radio" name="who" value="inv"><span>Investigador o universidad</span></label>
+          <div class="q"><fieldset><legend><i>01</i>¿Quién eres?</legend><div class="track" data-track>
+            <label><input type="radio" name="who" value="startup" data-long="Startup"><span>Startup</span></label>
+            <label><input type="radio" name="who" value="pyme" data-long="Pyme"><span>Pyme</span></label>
+            <label><input type="radio" name="who" value="empresa" data-long="Empresa en crecimiento"><span>Empresa</span></label>
+            <label><input type="radio" name="who" value="inv" data-long="Investigador o universidad"><span>Academia</span></label>
           </div></fieldset></div>
-          <div class="q"><fieldset><legend>¿Con qué tecnología trabajas?</legend><div class="opts">
-            <label><input type="radio" name="tech" value="web3"><span>Web3 o blockchain</span></label>
-            <label><input type="radio" name="tech" value="ia"><span>Inteligencia artificial</span></label>
-            <label><input type="radio" name="tech" value="q"><span>Cuántica</span></label>
-            <label><input type="radio" name="tech" value="all"><span>Varias</span></label>
+          <div class="q"><fieldset><legend><i>02</i>¿Con qué tecnología trabajas?</legend><div class="track" data-track>
+            <label><input type="radio" name="tech" value="web3" data-long="Web3 o blockchain"><span>Web3</span></label>
+            <label><input type="radio" name="tech" value="ia" data-long="Inteligencia artificial"><span>IA</span></label>
+            <label><input type="radio" name="tech" value="q" data-long="Cuántica"><span>Cuántica</span></label>
+            <label><input type="radio" name="tech" value="all" data-long="Varias"><span>Varias</span></label>
           </div></fieldset></div>
-          <div class="q"><fieldset><legend>¿En qué punto estás?</legend><div class="opts">
-            <label><input type="radio" name="stage" value="idea"><span>Explorando</span></label>
-            <label><input type="radio" name="stage" value="dev"><span>Desarrollando</span></label>
-            <label><input type="radio" name="stage" value="market"><span>Ya en el mercado</span></label>
+          <div class="q"><fieldset><legend><i>03</i>¿En qué punto estás?</legend><div class="track" data-track>
+            <label><input type="radio" name="stage" value="idea" data-long="Explorando"><span>Idea</span></label>
+            <label><input type="radio" name="stage" value="dev" data-long="Desarrollando"><span>Desarrollo</span></label>
+            <label><input type="radio" name="stage" value="market" data-long="Ya en el mercado"><span>Mercado</span></label>
           </div></fieldset></div>
-          <div class="q"><fieldset><legend>¿Qué necesitas sobre todo?</legend><div class="opts">
-            <label><input type="radio" name="need" value="protect"><span>Proteger lo que he creado</span></label>
-            <label><input type="radio" name="need" value="comply"><span>Cumplir la regulación</span></label>
-            <label><input type="radio" name="need" value="learn"><span>Formarme</span></label>
-            <label><input type="radio" name="need" value="fund"><span>Financiación y contactos</span></label>
+          <div class="q"><fieldset><legend><i>04</i>¿Qué necesitas sobre todo?</legend><div class="track" data-track>
+            <label><input type="radio" name="need" value="protect" data-long="Proteger lo que he creado"><span>Proteger</span></label>
+            <label><input type="radio" name="need" value="comply" data-long="Cumplir la regulación"><span>Cumplir</span></label>
+            <label><input type="radio" name="need" value="learn" data-long="Formarme"><span>Formarme</span></label>
+            <label><input type="radio" name="need" value="fund" data-long="Financiación y contactos"><span>Financiar</span></label>
           </div></fieldset></div>
         </form>
         <aside class="result" id="result" aria-live="polite">
@@ -232,7 +232,7 @@
         <p>Seminarios, jornadas, pilotos y guías. Filtra por tipo e inscríbete desde cada actividad. Calendario provisional.</p>
       </div>
       <div class="agenda-tools">
-        <div class="chipset" role="group" aria-label="Filtrar por tipo" id="types">
+        <div class="track track--light track--fit" data-track role="group" aria-label="Filtrar por tipo" id="types">
           <button type="button" data-k="all" aria-pressed="true">Todo</button>
           <button type="button" data-k="seminario" aria-pressed="false">Formación</button>
           <button type="button" data-k="jornada" aria-pressed="false">Jornadas</button>
@@ -340,7 +340,7 @@
       </div>
       <form class="form reveal" id="join-form" method="post" action="" data-endpoint="" novalidate>
         <div class="field full"><span id="lbl-kind" class="sr">Tipo de solicitud</span>
-          <div class="seg" role="radiogroup" aria-labelledby="lbl-kind">
+          <div class="track track--light" data-track role="radiogroup" aria-labelledby="lbl-kind">
             <label><input type="radio" name="tipo" value="asesoramiento" checked><span>Asesoramiento</span></label>
             <label><input type="radio" name="tipo" value="curso"><span>Formación</span></label>
             <label><input type="radio" name="tipo" value="jornada"><span>Jornada</span></label>

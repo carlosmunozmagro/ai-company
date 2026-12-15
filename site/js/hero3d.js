@@ -143,8 +143,76 @@ function start() {
   });
   group.add(new THREE.Points(geo, mat));
 
+  // ── Layer 1 (far): the territory. A ground of contour lines, like a topographic map. ──
+  const GX = small ? 130 : 230, GZ = small ? 110 : 180;
+  const tPos = new Float32Array(GX * GZ * 3);
+  for (let i = 0, k = 0; i < GX; i++) for (let j = 0; j < GZ; j++, k += 3) {
+    tPos[k] = -10 + 20 * i / (GX - 1) + (rnd() - 0.5) * 0.06;
+    tPos[k + 1] = 0;
+    tPos[k + 2] = -18 + 21 * j / (GZ - 1) + (rnd() - 0.5) * 0.06;
+  }
+  const tGeo = new THREE.BufferGeometry();
+  tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3));
+  tGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 40);
+  const tUni = { uTime: uniforms.uTime, uPx: uniforms.uPx, uFade: { value: 1 } };
+  const terrain = new THREE.Points(tGeo, new THREE.ShaderMaterial({
+    uniforms: tUni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`
+      uniform float uTime, uPx; varying float vA; varying float vIso;
+      float h(vec2 p){ return sin(p.x*0.42 + 0.6)*0.42 + sin(p.y*0.55 + p.x*0.21)*0.36 + sin((p.x - p.y)*1.1)*0.12 + sin(p.x*2.3 + p.y*1.7)*0.04; }
+      void main(){
+        vec2 q = position.xz + vec2(0.0, uTime * 0.06);
+        float y = h(q);
+        vec3 pos = vec3(position.x, -1.55 + y * 0.8, position.z);
+        vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float iso = abs(fract(y * 4.0) - 0.5) * 2.0;     // 1 on contour lines
+        vIso = smoothstep(0.7, 0.97, iso);
+        float dist = -mv.z;
+        vA = smoothstep(24.0, 8.0, dist) * smoothstep(3.0, 7.0, dist);
+        gl_PointSize = uPx * (22.0 + vIso * 12.0) / dist;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform float uFade; varying float vA; varying float vIso;
+      void main(){
+        vec2 c = gl_PointCoord - 0.5; if (dot(c, c) > 0.25) discard;
+        float a = vA * (0.07 + vIso * 0.5) * uFade;
+        gl_FragColor = vec4(mix(vec3(0.20,0.36,0.58), vec3(0.55,0.78,1.0), vIso) * a, a);
+      }`
+  }));
+  scene.add(terrain);
+
+  // ── Layer 3 (near): a few out-of-focus specks between the viewer and the logo ──
+  const NB = small ? 14 : 26;
+  const bPos = new Float32Array(NB * 3), bCol = new Float32Array(NB * 3), bSz = new Float32Array(NB);
+  const pal = [[0.25,0.72,0.87],[0.56,0.48,1.0],[0.94,0.26,0.35],[0.3,0.56,0.86]];
+  for (let i = 0; i < NB; i++) {
+    bPos.set([(rnd() - 0.5) * 7, (rnd() - 0.5) * 4.2, 2.2 + rnd() * 2.3], i * 3);
+    bCol.set(pal[i % 4], i * 3); bSz[i] = 0.6 + rnd() * 1.2;
+  }
+  const bGeo = new THREE.BufferGeometry();
+  bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+  bGeo.setAttribute('aCol', new THREE.BufferAttribute(bCol, 3));
+  bGeo.setAttribute('aSz', new THREE.BufferAttribute(bSz, 1));
+  bGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
+  const near = new THREE.Points(bGeo, new THREE.ShaderMaterial({
+    uniforms: { uPx: uniforms.uPx, uTime: uniforms.uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`
+      attribute vec3 aCol; attribute float aSz; uniform float uPx, uTime; varying vec3 vC;
+      void main(){
+        vec3 p = position + vec3(sin(uTime*0.11 + position.z*3.0)*0.12, cos(uTime*0.09 + position.x)*0.1, 0.0);
+        vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;
+        vC = aCol; gl_PointSize = uPx * 210.0 * aSz / -mv.z;
+      }`,
+    fragmentShader: /* glsl */`
+      varying vec3 vC;
+      void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c, c); if (d > 0.25) discard;
+        float a = smoothstep(0.25, 0.05, d) * 0.07; gl_FragColor = vec4(vC * a, a); }`
+  }));
+  scene.add(near);
+
   // ── Layout per viewport ──
-  let portrait = false;
+  let portrait = false, baseZ = 6.4;
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -154,10 +222,11 @@ function start() {
     camera.aspect = w / h;
     portrait = camera.aspect < 0.9;
     const t = Math.tan(THREE.MathUtils.degToRad(17.5));
-    camera.position.z = portrait ? Math.max(6.5, 2.7 / (2 * t * camera.aspect)) : 6.4;
+    baseZ = portrait ? Math.max(6.5, 2.7 / (2 * t * camera.aspect)) : 6.4;
+    camera.position.z = baseZ;
     camera.updateProjectionMatrix();
     const o = uniforms.uOff.value;
-    if (portrait) { o[0].set(0.42, 1.1, 0); o[1].set(0.42, 0, 0); o[2].set(0.42, -1.1, 0); uniforms.uFormScale.value = 0.8; }
+    if (portrait) { o[0].set(-0.98, 0, 0); o[1].set(0, 0, 0); o[2].set(0.98, 0, 0); uniforms.uFormScale.value = 0.44; }
     else { o[0].set(-1.95, 0.12, 0); o[1].set(0, 0.12, 0); o[2].set(1.95, 0.12, 0); uniforms.uFormScale.value = 1.05; }
     draw();
   }
@@ -186,11 +255,11 @@ function start() {
     tags.forEach((el, i) => {
       el.classList.toggle('is-on', on);
       if (!on) return;
-      v3.copy(uniforms.uOff.value[i]).add(new THREE.Vector3(0, portrait ? 0 : -0.74, 0));
+      v3.copy(uniforms.uOff.value[i]).add(new THREE.Vector3(0, portrait ? -0.38 : -0.66, 0));
       group.localToWorld(v3); v3.project(camera);
-      const x = (v3.x * 0.5 + 0.5) * canvas.clientWidth, y = (-v3.y * 0.5 + 0.5) * canvas.clientHeight;
-      el.style.transform = portrait ? `translate(12px, ${y - 22}px)` : `translate(calc(${x}px - 50%), ${y}px)`;
-      el.classList.toggle('is-side', portrait);
+      const cw = canvas.clientWidth, x = Math.min(cw * 0.84, Math.max(cw * 0.16, (v3.x * 0.5 + 0.5) * cw)), y = (-v3.y * 0.5 + 0.5) * canvas.clientHeight;
+      el.style.transform = `translate(calc(${x}px - 50%), ${y}px)`;
+      el.classList.toggle('is-row', portrait);
       el.style.left = '0'; el.style.top = '0';
     });
   }
@@ -210,15 +279,22 @@ function start() {
 
     ptr.sx += (ptr.x - ptr.sx) * Math.min(1, dt * 3); ptr.sy += (ptr.y - ptr.sy) * Math.min(1, dt * 3);
     const free = (1 - Math.max(split, front));
-    group.rotation.y = free * (Math.sin(time * 0.18) * 0.55 + 0.35) + ptr.sx * 0.5 * (1 - front * 0.8);
-    group.rotation.x = free * (-0.42 + Math.sin(time * 0.13) * 0.12) + ptr.sy * 0.35 * (1 - front * 0.8);
+    group.rotation.y = free * (Math.sin(time * 0.18) * 0.55 + 0.35) + ptr.sx * 0.25 * (1 - front);
+    group.rotation.x = free * (-0.42 + Math.sin(time * 0.13) * 0.12) + ptr.sy * 0.2 * (1 - front);
     group.rotation.z = free * Math.sin(time * 0.07) * 0.15;
 
     const heroOff = 1 - ss(0.12, 0.34, p);
     const endLift = ss(0.7, 0.86, p);
-    if (portrait) { group.position.set(0, 0.95 * heroOff + 0.75 * endLift + 0.55 * split, 0); group.scale.setScalar(0.92 + 0.12 * endLift); }
+    if (portrait) { group.position.set(0, 0.95 * heroOff + 0.75 * endLift + 0.7 * split, 0); group.scale.setScalar(0.92 + 0.12 * endLift); }
     else { group.position.set(1.25 * heroOff, 0.28 * endLift, 0); group.scale.setScalar(1.08 + 0.1 * endLift - 0.1 * split); }
 
+    const cy = (portrait ? 0.35 : 0.6) * (1 - front);
+    camera.position.x = ptr.sx * 0.6 * (1 - front * 0.85);
+    camera.position.y = cy - ptr.sy * 0.4 * (1 - front * 0.85);
+    camera.position.z = baseZ * (1 - 0.06 * split + 0.04 * (1 - ss(0, 0.16, p)));
+    camera.lookAt(0, cy * 0.2, 0);
+    near.position.y = p * 2.2;
+    tUni.uFade.value = 1 - 0.55 * front;
     renderer.render(scene, camera);
     placeTags(p);
     if (running) requestAnimationFrame(frame);

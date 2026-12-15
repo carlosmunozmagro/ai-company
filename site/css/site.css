@@ -367,3 +367,41 @@ dialog::backdrop { background: rgba(7,10,16,.6); backdrop-filter: blur(4px); }
 .beat--mid h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); }
 .tag.is-side { width: auto; text-align: left; }
 @media (max-width: 760px) { .beat--mid { bottom: max(96px, 10vh); } .beat--mid p { font-size: 15.5px; } }
+
+/* ── Round 2 ─────────────────────────────────────── */
+/* Topics: a ruled two-column list instead of pills */
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 20px; }
+.chips li { background: none; color: var(--ink); padding: 10px 0 10px 18px; border-radius: 0; border-top: 1px solid var(--line); font-size: 15px; position: relative; }
+.chips li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+@media (max-width: 560px) { .chips { grid-template-columns: 1fr; } }
+
+/* Split-state labels on phones: a quiet row under the three forms */
+.tag.is-row { width: 31vw; padding: 4px; }
+.tag.is-row b { font-size: 14px; }
+.tag.is-row i { display: block; margin: 0 auto 6px; }
+.tag.is-row small { display: none; }
+
+@media (max-width: 1100px) {
+  html { scroll-padding-top: 124px; }
+  .bar__in { height: auto; min-height: 62px; gap: 0 12px; flex-wrap: wrap; }
+  .brand svg { width: 34px; height: 34px; }
+  .brand__n { font-size: 15px; }
+  .brand__m { font-size: 9.5px; }
+  .brand__p { font-size: 11px; }
+  .nav.is-open { top: 62px; }
+  .menu-btn { min-height: 40px; height: 40px; align-self: center; }
+  .brand { height: 62px; }
+  /* Technology selector: second header row once past the opening */
+  .bar .focus { display: none; }
+  .bar.is-light .focus { display: flex; order: 9; flex: 1 0 100%; margin: 0 0 10px; border-radius: 12px; padding: 4px; }
+  .bar.is-light .focus button { flex: 1 1 0; justify-content: center; padding: 0 6px; min-height: 38px; border-radius: 9px; }
+  .foot { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) {
+  .stage { height: 380vh; }
+  .beat--hero { bottom: max(40px, 7vh); }
+  .beat--say, .beat--mid { bottom: max(40px, 8vh); }
+  .beat--end { bottom: max(40px, 8vh); }
+}
+
+@media (min-width: 761px) { .beat--mid { bottom: 7vh; } }

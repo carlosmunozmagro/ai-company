@@ -1,0 +1,226 @@
+/* MADRID TERRITORIO WAIQ · page interactions (no dependencies) */
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TECH = { web3: 'Web3', ia: 'IA', q: 'Cuántica', all: 'Varias' };
+
+  /* ── Content ─────────────────────────────────────── */
+  const EVENTS = [
+    { k: 'seminario', t: ['ia'], when: 'Ene–Feb 2027', where: 'Híbrido', title: 'Inteligencia artificial: gobierno, riesgos y PI', desc: 'El AI Act en detalle, responsabilidades y propiedad intelectual en IA generativa.' },
+    { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Marzo 2027', where: 'Híbrido', title: 'Madrid Territorio WAIQ: la convergencia que viene', desc: 'Visión tecnológica, jurídica, ética y de PI de las tres tecnologías.' },
+    { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Abril 2027', where: 'Madrid', title: 'Jornada: sector tecnológico y startups', desc: 'Innovadores, corporates, inversores y el ecosistema de propiedad intelectual.' },
+    { k: 'seminario', t: ['web3'], when: 'Junio 2027', where: 'Híbrido', title: 'Web3, identidad y gobernanza', desc: 'DAOs, identidad descentralizada DID/VC, RGPD en blockchain y MiCA.' },
+    { k: 'jornada', t: ['q', 'ia'], when: 'Junio 2027', where: 'Madrid', title: 'Jornada: sector industrial y manufacturero', desc: 'Innovación, patentes y cuántica en la industria madrileña.' },
+    { k: 'seminario', t: ['q'], when: 'Julio 2027', where: 'Híbrido', title: '¿Cómo identificar y proteger los activos WAIQ?', desc: 'Patentes cuánticas, secretos empresariales y licencias.' },
+    { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Julio 2027', where: 'Presencial · Madrid', title: 'Escuela de Verano WAIQ', desc: 'Casos prácticos de IA ética, Web3 y cuántica, laboratorio cuántico en la nube y mentoría con expertos.' },
+    { k: 'jornada', t: ['web3', 'ia'], when: 'Julio 2027', where: 'Madrid', title: 'Jornada: servicios y consultoría', desc: 'La PI como activo de negocio para despachos, consultoras y servicios profesionales.' },
+    { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Septiembre 2027', where: 'Híbrido', title: 'Convergencia industria-academia', desc: 'Casos reales, modelos de colaboración y Horizonte Europa.' },
+    { k: 'jornada', t: ['ia', 'q'], when: 'Septiembre 2027', where: 'Madrid', title: 'Jornada: salud y biotecnología', desc: 'Protección de desarrollos biotecnológicos y tecnologías aplicadas a la salud.' },
+    { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Septiembre 2027', where: 'Híbrido', title: 'Encuentro Internacional WAIQ', desc: 'Conexión con entidades europeas e internacionales del ecosistema de PI.' },
+    { k: 'seminario', t: ['ia'], when: 'Noviembre 2027', where: 'Híbrido', title: 'Ética por diseño e IA responsable', desc: 'Auditorías, sesgo y certificación conforme al AI Act.' },
+    { k: 'piloto', t: ['web3', 'ia'], when: 'Noviembre 2027', where: 'Madrid', title: 'Presentación de los pilotos WAIQ', desc: 'Identidad DID/VC y evaluación ética del AI Act, presentadas a empresas.' },
+    { k: 'guia', t: ['ia'], when: 'Noviembre 2027', where: 'Acceso abierto', title: 'Guía: IA ética y evaluación de riesgos', desc: 'Protocolo de auditoría para pymes, casos prácticos y checklist de conformidad con el AI Act.' },
+    { k: 'guia', t: ['web3'], when: '2028', where: 'Acceso abierto', title: 'Guía: identidad descentralizada y Web3 responsable', desc: 'DID/VC en la práctica, RGPD en blockchain y gobernanza de DAOs.' },
+    { k: 'guia', t: ['q'], when: 'En preparación', where: 'Acceso abierto', title: 'Guía: tecnologías cuánticas en la Comunidad de Madrid', desc: 'Patentes cuánticas, secretos empresariales y transferencia universidad-empresa.' }
+  ];
+  const KIND = { seminario: 'Formación', jornada: 'Jornada', piloto: 'Piloto', guia: 'Guía' };
+
+  const READS = [
+    { t: ['web3', 'ia', 'q'], cat: 'Entidad de enlace', date: 'Septiembre 2026', title: 'Qué es Territorio WAIQ y a quién ayuda', excerpt: 'Un programa de PONS IP para llevar la propiedad intelectual a las empresas que trabajan con tecnologías emergentes en Madrid.', body: ['Territorio WAIQ es un programa de PONS IP reconocido como Entidad de Enlace de la Innovación Tecnológica de la Comunidad de Madrid. Su objetivo es acercar la propiedad intelectual a empresas, investigadores y startups que trabajan con tecnologías emergentes.', 'El programa combina asesoramiento individualizado, formación especializada, encuentros sectoriales, pilotos y guías abiertas, en torno a tres tecnologías: Web3 e identidad digital, inteligencia artificial y computación cuántica.', 'Si tu organización tiene una invención, un software o un desarrollo que todavía no ha protegido, WAIQ es el primer paso para entender qué puedes proteger, cómo y en qué plazos.'] },
+    { t: ['ia'], cat: 'Inteligencia artificial', date: 'Agosto 2026', title: 'AI Act: por dónde empezar si eres una pyme', excerpt: 'Inventario, clasificación por riesgo y documentación. Tres pasos para no llegar tarde al reglamento europeo.', body: ['El reglamento europeo de inteligencia artificial establece obligaciones que se aplican de forma escalonada. Las pymes que desarrollan o usan sistemas de IA deben saber cuáles les afectan antes de que lleguen los plazos.', 'El primer paso es hacer un inventario de los sistemas de IA que usas o desarrollas, incluidos los que llegan integrados en software de terceros. Después, clasifícalos por nivel de riesgo.', 'El tercer paso es documentar. Conservar la trazabilidad de los datos, las decisiones de diseño y las medidas de supervisión humana es una de las obligaciones más exigidas. Consulta siempre el calendario oficial de aplicación.'] },
+    { t: ['q'], cat: 'Seguridad cuántica', date: 'Julio 2026', title: 'Criptografía post-cuántica: el riesgo que llega antes', excerpt: 'Por qué los datos cifrados hoy pueden quedar expuestos mañana, y qué significa para tus patentes y tu información.', body: ['La computación cuántica suficientemente potente podría romper parte de la criptografía actual. Aunque ese ordenador todavía no existe, el riesgo ya es real: los datos robados hoy pueden almacenarse y descifrarse en el futuro.', 'Para la propiedad intelectual, esto afecta a los documentos confidenciales, a los secretos industriales y a los registros que dependen de firmas electrónicas a largo plazo.', 'La recomendación de los organismos de referencia es empezar ya a inventariar qué sistemas cifrados usa tu organización y cuáles deberán migrar a algoritmos resistentes a la computación cuántica.'] },
+    { t: ['web3'], cat: 'Identidad digital', date: 'Junio 2026', title: 'Identidad descentralizada y eIDAS 2.0', excerpt: 'Credenciales que controlas tú. Qué son DID y VC, y cómo encajan en el marco europeo de identidad digital.', body: ['Las identidades descentralizadas (DID) permiten a una persona u organización identificarse sin depender de un proveedor central. Las credenciales verificables (VC) son certificados digitales firmados que puedes presentar cuando te los pidan.', 'El marco europeo eIDAS 2.0 impulsa carteras de identidad digital para ciudadanos y empresas, y abre la puerta a usar estas tecnologías con garantías jurídicas.', 'Para una empresa, la pregunta clave es qué parte de su proceso de verificación puede pasar a un modelo descentralizado y qué activos digitales necesita proteger con su estrategia de PI.'] }
+  ];
+
+  /* ── Agenda ──────────────────────────────────────── */
+  let kind = 'all';
+  const evBox = $('#events');
+  evBox.innerHTML = EVENTS.map((e, i) => {
+    const signup = e.k === 'seminario' || e.k === 'jornada';
+    const btn = signup
+      ? `<button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button>`
+      : `<a class="btn btn--line btn--sm" href="#${e.k === 'piloto' ? 'pilotos' : 'noticias'}">Más información</a>`;
+    const tags = e.t.length === 3 ? `<span class="t c-all">Web3 · IA · Cuántica</span>` : e.t.map(t => `<span class="t c-${t}">${TECH[t]}</span>`).join('');
+    return `<article class="ev" data-k="${e.k}" data-t="${e.t.join(' ')}">
+      <p class="ev__when">${esc(e.when)}<small>${esc(e.where)}</small></p>
+      <div><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p><div class="ev__meta"><span>${KIND[e.k]}</span>${tags}</div></div>
+      ${btn}</article>`;
+  }).join('') + '<p class="empty" id="ev-empty" hidden>No hay actividades con este filtro. Prueba con otra tecnología o tipo.</p>';
+
+  const applyAgenda = () => {
+    const f = root.dataset.focus;
+    let n = 0;
+    $$('.ev', evBox).forEach(el => {
+      const ok = (kind === 'all' || el.dataset.k === kind) && (f === 'all' || el.dataset.t.split(' ').includes(f));
+      el.hidden = !ok; if (ok) n++;
+    });
+    $('#ev-empty').hidden = n > 0;
+    $('#count').textContent = `${n} ${n === 1 ? 'actividad' : 'actividades'}${f !== 'all' ? ' de ' + TECH[f] : ''}`;
+  };
+  $$('#types button').forEach(b => b.addEventListener('click', () => {
+    kind = b.dataset.k;
+    $$('#types button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    applyAgenda();
+  }));
+
+  /* ── Articles ────────────────────────────────────── */
+  const readBox = $('#reads');
+  readBox.innerHTML = READS.map((a, i) => `<button type="button" class="read${i === 0 ? ' read--big' : ''}" data-read="${i}" data-t="${a.t.join(' ')}">
+    <small>${esc(a.cat)} · ${esc(a.date)}</small><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></button>`).join('');
+  const dlg = $('#dlg');
+  readBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-read]'); if (!b) return;
+    const a = READS[+b.dataset.read];
+    $('#dlg-m').textContent = `${a.cat} · ${a.date}`;
+    $('#dlg-t').textContent = a.title;
+    $('#dlg-b').innerHTML = a.body.map(p => `<p>${esc(p)}</p>`).join('');
+    if (dlg.showModal) dlg.showModal();
+  });
+  $('#dlg-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  const applyReads = () => {
+    const f = root.dataset.focus;
+    $$('.read', readBox).forEach(el => { el.hidden = !(f === 'all' || el.dataset.t.split(' ').includes(f)); });
+  };
+
+  /* ── Focus: one control re-grades the whole page ─── */
+  const setFocus = (f, opts = {}) => {
+    if (!TECH[f]) f = 'all';
+    root.dataset.focus = f;
+    $$('.focus button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    $$('.tech').forEach(t => t.classList.toggle('is-sel', t.dataset.t === f));
+    applyAgenda(); applyReads();
+    if (!opts.keepForm) $('#f-tech').value = f;
+    try { localStorage.setItem('waiq-focus', f); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('waiq:focus', { detail: f }));
+  };
+  $$('.focus button').forEach(b => b.addEventListener('click', () => setFocus(b.dataset.f)));
+  $$('[data-pick]').forEach(b => b.addEventListener('click', () => setFocus(b.dataset.pick)));
+  $$('.tag').forEach(b => b.addEventListener('click', () => {
+    setFocus(b.dataset.f);
+    $('#tecnologias').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  let saved = 'all';
+  try { saved = localStorage.getItem('waiq-focus') || 'all'; } catch (e) {}
+  setFocus(saved);
+
+  /* ── Form ────────────────────────────────────────── */
+  const form = $('#join-form');
+  const actSel = $('#f-act');
+  const fillActs = () => {
+    const tipo = form.tipo.value;
+    const want = tipo === 'curso' ? ['seminario'] : tipo === 'jornada' ? ['jornada'] : ['seminario', 'jornada'];
+    const keep = actSel.value;
+    actSel.innerHTML = '<option value="">Ninguna en concreto</option>' + EVENTS.filter(e => want.includes(e.k))
+      .map(e => `<option value="${esc(e.title)}">${esc(e.title)} · ${esc(e.when)}</option>`).join('');
+    if ([...actSel.options].some(o => o.value === keep)) actSel.value = keep;
+  };
+  $$('input[name="tipo"]', form).forEach(r => r.addEventListener('change', fillActs));
+  fillActs();
+
+  const goForm = (tipo, act, msg) => {
+    const r = form.querySelector(`input[name="tipo"][value="${tipo}"]`); if (r) r.checked = true;
+    fillActs();
+    if (act) actSel.value = act;
+    if (msg != null) $('#f-msg').value = msg;
+    $('#inscripcion').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduce ? 0 : 700);
+  };
+  evBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-signup]'); if (!b) return;
+    const ev = EVENTS[+b.dataset.signup];
+    goForm(ev.k === 'jornada' ? 'jornada' : 'curso', ev.title);
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    $('#msg-ok').classList.remove('is-on'); $('#msg-warn').classList.remove('is-on');
+    if (!form.reportValidity()) return;
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { $('#msg-warn').classList.add('is-on'); return; }
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      $('#msg-ok').classList.add('is-on'); form.reset(); fillActs();
+    } catch (err) {
+      $('#msg-warn').textContent = 'No se ha podido enviar. Inténtalo de nuevo en unos minutos.';
+      $('#msg-warn').classList.add('is-on');
+    } finally { btn.disabled = false; }
+  });
+
+  /* ── Diagnostic ──────────────────────────────────── */
+  const dForm = $('#diag-form');
+  const PROF = [['A', 'Orientación general'], ['B', 'Asesoramiento especializado'], ['C', 'Mentoría avanzada']];
+  let route = null;
+  const diagnose = () => {
+    const v = Object.fromEntries(new FormData(dForm));
+    const n = ['who', 'tech', 'stage', 'need'].filter(k => v[k]).length;
+    $$('.result .meter span').forEach((s, i) => s.classList.toggle('on', i < n));
+    if (n < 4) { route = null; return; }
+    let lvl = { idea: 0, dev: 1, market: 2 }[v.stage];
+    if (v.who === 'empresa' || v.need === 'fund') lvl = Math.max(lvl, 1);
+    if (v.who === 'empresa' && v.stage === 'market') lvl = 2;
+    if (v.who === 'inv' && v.need === 'learn') lvl = 0;
+    const t = v.tech;
+    const tx = { web3: 'Web3', ia: 'la IA', q: 'la cuántica', all: 'tus tecnologías' }[t];
+    const items = [];
+    if (v.need === 'protect') items.push(lvl === 2 ? ['Informe de activos intangibles', ' y estrategia de protección para ' + tx + '.'] : ['Diagnóstico de tu cartera de PI', ': qué puedes proteger en ' + tx + ', cómo y en qué plazos.']);
+    if (v.need === 'comply') items.push({ web3: ['Encaje regulatorio', ': RGPD en blockchain, MiCA y eIDAS 2.0.'], ia: ['Hoja de ruta AI Act', ' y herramienta de evaluación ética (piloto 02).'], q: ['Preparación post-cuántica', ': inventario de sistemas cifrados y plan de migración.'], all: ['Hoja de ruta regulatoria', ' para Web3, IA y cuántica.'] }[t]);
+    if (v.need === 'fund') items.push(['Informe sobre posibilidades de financiación', ' y contacto con inversores en las jornadas.']);
+    const sem = EVENTS.find(e => e.k === 'seminario' && (t === 'all' ? e.t.length === 3 : e.t.length === 1 && e.t[0] === t)) || EVENTS.find(e => e.k === 'seminario' && e.t.includes(t));
+    if (sem) items.push(['Seminario: ' + sem.title, ' (' + sem.when + ').']);
+    if (v.need === 'learn' || v.stage === 'idea') items.push(['Escuela de Verano WAIQ', ', julio de 2027, presencial en Madrid.']);
+    if (v.who === 'inv') items.push(['Transferencia universidad-empresa', ' y comité de enlace con la industria.']);
+    if (t !== 'q' && (v.need === 'comply' || v.need === 'protect')) items.push([t === 'web3' ? 'Piloto de identidad DID/VC' : 'Guía: IA ética y evaluación de riesgos', ', en acceso abierto.']);
+    const who = { startup: 'Startup', pyme: 'Pyme', empresa: 'Empresa en crecimiento', inv: 'Investigador o universidad' }[v.who];
+    $('#r-prof').textContent = 'Perfil ' + PROF[lvl][0];
+    $('#r-prof-t').textContent = PROF[lvl][1];
+    $('#r-title').textContent = `Tu ruta: ${who.toLowerCase()} en ${tx}.`;
+    $('#r-list').innerHTML = items.slice(0, 4).map(([b, r]) => `<li><b>${esc(b)}</b>${esc(r)}</li>`).join('');
+    route = { tipo: v.need === 'learn' && sem ? 'curso' : 'asesoramiento', act: v.need === 'learn' && sem ? sem.title : '', tech: t,
+      msg: `Perfil ${PROF[lvl][0]} · ${who} · ${TECH[t]} · ${dForm.querySelector(`input[name="stage"]:checked + span`).textContent} · ${dForm.querySelector(`input[name="need"]:checked + span`).textContent}` };
+    if (t !== root.dataset.focus) setFocus(t);
+  };
+  dForm.addEventListener('change', diagnose);
+  $('#r-go').addEventListener('click', e => {
+    if (!route) return;
+    e.preventDefault();
+    goForm(route.tipo, route.act, route.msg);
+    $('#f-tech').value = route.tech;
+  });
+
+  /* ── Header, menu, reveals ───────────────────────── */
+  const bar = $('#bar'), stage = $('#stage');
+  const menuBtn = $('#menu-btn'), nav = $('#nav');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) bar.classList.add('is-light'); else onScroll();
+  });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* ── Stage progress: drives beats; hero3d.js reads window.WAIQ.p ── */
+  window.WAIQ = { p: 0, reduce };
+  const beats = $$('.beat').map(el => ({ el, w: el.dataset.win.split(' ').map(Number) }));
+  const rail = $$('.stage-rail span');
+  function onScroll() {
+    const r = stage.getBoundingClientRect();
+    const travel = stage.offsetHeight - innerHeight;
+    const p = reduce || travel <= 0 ? 0 : Math.min(1, Math.max(0, -r.top / travel));
+    window.WAIQ.p = p;
+    if (!reduce) beats.forEach(b => b.el.classList.toggle('is-on', p >= b.w[0] && p < b.w[1]));
+    rail.forEach((s, i) => s.style.setProperty('--v', Math.min(1, Math.max(0, p * 4 - i)).toFixed(3)));
+    if (!nav.classList.contains('is-open')) bar.classList.toggle('is-light', r.bottom < 80);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+}

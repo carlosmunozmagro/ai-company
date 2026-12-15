@@ -17,9 +17,16 @@ Ready-made configs in `_deploy-config/`:
 The Content-Security-Policy allows only same-origin resources. `blob:` and `data:` are needed for
 video scrubbing and generated images. If you add analytics or a form service, extend the CSP.
 
+## Registration form (needs connecting)
+The form at `#inscripcion` posts nothing until it has an endpoint. In `index.html`, set
+`data-endpoint="https://…"` on `<form id="join-form">` to a service that accepts a POST of form data
+(e.g. an internal API, Microsoft Forms/Power Automate HTTP trigger, or similar) and returns 2xx.
+Add that host to the CSP `connect-src`. Until then the form tells visitors it is not connected.
+Also pending: the Aviso legal, Privacidad and Cookies pages (links exist in the footer).
+
 ## Caching
 `/assets/` and `/vendor/` can be cached long-term. `index.html` should not be cached long-term.
 
 ## Third-party code
 - three.js 0.170.0 (MIT): `vendor/three.module.min.js`
-- scrollcraft engine (MIT, Nate Herk): `vendor/scrollcraft.js`, `vendor/scrollcraft.css`
+- Fonts: Archivo and Geist (SIL Open Font License), self-hosted in `assets/fonts/`

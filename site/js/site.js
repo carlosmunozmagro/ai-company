@@ -9,6 +9,7 @@
 
   /* ── Content ─────────────────────────────────────── */
   const EVENTS = [
+    { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Enero 2027', where: 'Fundación PONS · Madrid', title: 'Presentación oficial de Madrid Territorio WAIQ', desc: 'Arranque del programa: servicios, calendario 2027, pilotos y red de colaboradores.' },
     { k: 'seminario', t: ['ia'], when: 'Ene–Feb 2027', where: 'Híbrido', title: 'Inteligencia artificial: gobierno, riesgos y PI', desc: 'El AI Act en detalle, responsabilidades y propiedad intelectual en IA generativa.' },
     { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Marzo 2027', where: 'Híbrido', title: 'Madrid Territorio WAIQ: la convergencia que viene', desc: 'Visión tecnológica, jurídica, ética y de PI de las tres tecnologías.' },
     { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Abril 2027', where: 'Madrid', title: 'Jornada: sector tecnológico y startups', desc: 'Innovadores, corporates, inversores y el ecosistema de propiedad intelectual.' },
@@ -29,6 +30,7 @@
   const KIND = { seminario: 'Formación', jornada: 'Jornada', piloto: 'Piloto', guia: 'Guía' };
 
   const READS = [
+    { t: ['q'], cat: 'Computación cuántica', date: 'Diciembre 2026', title: 'La cuántica ya importa: por qué tu empresa no puede esperar', excerpt: 'No hace falta tener un ordenador cuántico para que la cuántica afecte a tu negocio. Seguridad, patentes y talento: lo que conviene saber hoy.', body: ['La computación cuántica trabaja con cúbits, que pueden combinar estados y entrelazarse entre sí. Para ciertos problemas, como simular moléculas y materiales, optimizar rutas o carteras, o factorizar números muy grandes, promete resultados que ningún ordenador clásico alcanzaría en un tiempo razonable.', 'Su primer impacto en las empresas no llegará por la potencia de cálculo, sino por la seguridad. Buena parte del cifrado actual, como RSA o la criptografía de curva elíptica, se apoya en problemas que un ordenador cuántico suficientemente grande podría resolver. Por eso preocupa la estrategia de «almacenar ahora, descifrar después»: datos robados hoy pueden quedar expuestos dentro de unos años.', 'La respuesta ya existe. En agosto de 2024 el NIST de Estados Unidos publicó los primeros estándares de criptografía post-cuántica (FIPS 203, 204 y 205), y la Unión Europea ha acordado una hoja de ruta para que los Estados miembros empiecen la transición y protejan las infraestructuras críticas hacia 2030.', 'También es una carrera de propiedad intelectual. Las solicitudes de patentes en tecnologías cuánticas crecen cada año y Europa compite con Estados Unidos y China. Proteger el hardware, el software y el conocimiento, con patentes o como secreto empresarial, decidirá quién podrá explotar comercialmente estas tecnologías.', 'Qué hacer ahora: identificar qué datos y sistemas dependen de criptografía vulnerable, preguntar a tus proveedores por su plan post-cuántico, vigilar las patentes de tu sector y formar a tu equipo. WAIQ te acompaña con vigilancia tecnológica, asesoramiento en propiedad intelectual y el seminario sobre activos cuánticos.'] },
     { t: ['web3', 'ia', 'q'], cat: 'Entidad de enlace', date: 'Septiembre 2026', title: 'Qué es Territorio WAIQ y a quién ayuda', excerpt: 'Un programa de PONS IP para llevar la propiedad intelectual a las empresas que trabajan con tecnologías emergentes en Madrid.', body: ['Territorio WAIQ es un programa de PONS IP reconocido como Entidad de Enlace de la Innovación Tecnológica de la Comunidad de Madrid. Su objetivo es acercar la propiedad intelectual a empresas, investigadores y startups que trabajan con tecnologías emergentes.', 'El programa combina asesoramiento individualizado, formación especializada, encuentros sectoriales, pilotos y guías abiertas, en torno a tres tecnologías: Web3 e identidad digital, inteligencia artificial y computación cuántica.', 'Si tu organización tiene una invención, un software o un desarrollo que todavía no ha protegido, WAIQ es el primer paso para entender qué puedes proteger, cómo y en qué plazos.'] },
     { t: ['ia'], cat: 'Inteligencia artificial', date: 'Agosto 2026', title: 'AI Act: por dónde empezar si eres una pyme', excerpt: 'Inventario, clasificación por riesgo y documentación. Tres pasos para no llegar tarde al reglamento europeo.', body: ['El reglamento europeo de inteligencia artificial establece obligaciones que se aplican de forma escalonada. Las pymes que desarrollan o usan sistemas de IA deben saber cuáles les afectan antes de que lleguen los plazos.', 'El primer paso es hacer un inventario de los sistemas de IA que usas o desarrollas, incluidos los que llegan integrados en software de terceros. Después, clasifícalos por nivel de riesgo.', 'El tercer paso es documentar. Conservar la trazabilidad de los datos, las decisiones de diseño y las medidas de supervisión humana es una de las obligaciones más exigidas. Consulta siempre el calendario oficial de aplicación.'] },
     { t: ['q'], cat: 'Seguridad cuántica', date: 'Julio 2026', title: 'Criptografía post-cuántica: el riesgo que llega antes', excerpt: 'Por qué los datos cifrados hoy pueden quedar expuestos mañana, y qué significa para tus patentes y tu información.', body: ['La computación cuántica suficientemente potente podría romper parte de la criptografía actual. Aunque ese ordenador todavía no existe, el riesgo ya es real: los datos robados hoy pueden almacenarse y descifrarse en el futuro.', 'Para la propiedad intelectual, esto afecta a los documentos confidenciales, a los secretos industriales y a los registros que dependen de firmas electrónicas a largo plazo.', 'La recomendación de los organismos de referencia es empezar ya a inventariar qué sistemas cifrados usa tu organización y cuáles deberán migrar a algoritmos resistentes a la computación cuántica.'] },
@@ -62,6 +64,7 @@
   let kind = 'all';
   const evBox = $('#events');
   evBox.innerHTML = EVENTS.map((e, i) => {
+    if (e.k !== 'seminario' && e.k !== 'jornada') return '';
     const signup = e.k === 'seminario' || e.k === 'jornada';
     const btn = signup
       ? `<button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button>`
@@ -91,7 +94,8 @@
 
   /* ── Articles ────────────────────────────────────── */
   const readBox = $('#reads');
-  readBox.innerHTML = READS.map((a, i) => `<button type="button" class="read${i === 0 ? ' read--big' : ''}" data-read="${i}" data-t="${a.t.join(' ')}">
+  const ART = `<svg class="read__art" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke-width=".8"><circle r="46" stroke="rgba(255,255,255,.28)"/><ellipse rx="46" ry="14" stroke="#FF6275"/><ellipse rx="14" ry="46" stroke="rgba(255,98,117,.45)"/><g class="read__spin"><ellipse rx="46" ry="30" stroke="#A190FF" transform="rotate(35)"/></g></g><line x1="0" y1="0" x2="26" y2="-34" stroke="#fff" stroke-width="1.4"/><circle cx="26" cy="-34" r="3.2" fill="#FF6275"/><circle r="2.4" fill="#fff"/></svg>`;
+  readBox.innerHTML = READS.map((a, i) => `<button type="button" class="read${i === 0 ? ' read--big' : ''}" data-read="${i}" data-t="${a.t.join(' ')}">${i === 0 ? ART : ''}
     <small>${esc(a.cat)} · ${esc(a.date)}</small><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></button>`).join('');
   const dlg = $('#dlg');
   readBox.addEventListener('click', e => {
@@ -254,6 +258,89 @@
     if (dlg.showModal) dlg.showModal();
   });
   $('#year').textContent = Math.max(2026, new Date().getFullYear());
+
+  /* ── Agenda: programme news ───────────────────────── */
+  const NEWS = [
+    { when: 'Enero 2027', where: 'Fundación PONS · Madrid y en línea', title: 'Presentación oficial de Madrid Territorio WAIQ', text: 'Arranca el programa. Presentamos los servicios gratuitos de asesoramiento, el calendario de seminarios y jornadas de 2027, los dos pilotos y la red de entidades colaboradoras.', tag: 'Fecha por confirmar', act: 'Presentación oficial de Madrid Territorio WAIQ' },
+    { when: 'Enero 2027', title: 'Abiertas las solicitudes de asesoramiento', text: 'Empresas, startups e investigadores pueden pedir asesoramiento gratuito en propiedad intelectual, ética y regulación de Web3, IA y cuántica.', href: '#diagnostico', cta: 'Haz tu diagnóstico' },
+    { when: 'Julio 2027', title: 'Escuela de Verano WAIQ', text: 'Una semana de casos prácticos de IA ética, Web3 y cuántica, con laboratorio cuántico en la nube. Presencial en Madrid.', href: '#eventos', cta: 'Ver eventos' },
+    { when: 'Noviembre 2027', title: 'Presentación de los pilotos WAIQ', text: 'Identidad descentralizada DID/VC y evaluación ética para el AI Act, presentadas a empresas y publicadas en acceso abierto.', href: '#pilotos', cta: 'Ver pilotos' },
+    { when: 'Noviembre 2027', title: 'Primera guía de gobernanza: IA ética y evaluación de riesgos', text: 'Protocolo de auditoría para pymes, casos prácticos y lista de comprobación de conformidad con el AI Act, de descarga libre.', href: '#noticias', cta: 'Ver artículos' },
+  ];
+  const [lead, ...rest] = NEWS;
+  $('#news').innerHTML = `<article class="news__lead spot reveal">
+      <svg class="news__orb" viewBox="-40 -40 80 80" aria-hidden="true"><g fill="none" stroke-width="1.4"><ellipse rx="30" ry="11" stroke="#4CC3E6"/><ellipse rx="30" ry="11" stroke="#A190FF" transform="rotate(60)"/><ellipse rx="30" ry="11" stroke="#FF6275" transform="rotate(-60)"/></g><circle r="5" fill="#78AEEA"/></svg>
+      <p class="news__meta"><span class="news__live">Próximamente</span>${esc(lead.when)} · ${esc(lead.where)}</p>
+      <h3>${esc(lead.title)}</h3><p>${esc(lead.text)}</p>
+      <div class="news__act"><button class="btn btn--light" type="button" id="news-go">Reserva tu plaza</button><small>${esc(lead.tag)}</small></div>
+    </article>
+    <ol class="news__list">${rest.map(n => `<li class="spot reveal"><p class="news__meta">${esc(n.when)}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><a href="${n.href}">${esc(n.cta)} <span aria-hidden="true">→</span></a></li>`).join('')}</ol>`;
+
+  $('#news-go').addEventListener('click', () => goForm('jornada', lead.act));
+
+  /* ── Map of the ecosystem ────────────────────────── */
+  const PLACES = [
+    { k: 'sede', t: 'all', xy: [342.4, 373.4], name: 'Sedes WAIQ', where: 'Madrid', d: 'Fundación PONS (Glorieta de Rubén Darío 4) y calle Serrano 138.' },
+    { k: 'red', t: 'all', xy: [357.4, 388.4], name: 'Colaboradores en Madrid capital', where: 'Madrid', d: 'Colegio de Ingenieros Industriales de Madrid, Cámara de Comercio de Madrid y Madrid Foro Empresarial.' },
+    { k: 'cluster', t: 'web3', xy: [342.1, 290.8], name: 'Clúster Blockchain', where: 'Tres Cantos', d: 'Clúster digital de la Comunidad de Madrid.' },
+    { k: 'cluster', t: 'ia', xy: [320.4, 431.9], name: 'Clúster de Inteligencia Artificial', where: 'Leganés', d: 'Clúster digital de la Comunidad de Madrid.' },
+    { k: 'cluster', t: 'all', xy: [276.9, 346.3], name: 'Clúster IoT', where: 'Las Rozas', d: 'Clúster digital de la Comunidad de Madrid.' },
+    { k: 'cluster', t: 'all', xy: [436.9, 366.0], name: 'Clúster de Transformación Digital', where: 'Torrejón de Ardoz', d: 'Clúster digital de la Comunidad de Madrid.' },
+  ];
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const pinBox = $('.map__pins'), placeBox = $('#places');
+  const LABELS = [['Madrid', 370.4, 381.4], ['Tres Cantos', 356.1, 294.8], ['Leganés', 334.4, 435.9], ['Las Rozas', 262.9, 350.3], ['Torrejón', 450.9, 370.0]];
+  LABELS.forEach(([t, x, y]) => { const el = document.createElementNS(SVGNS, 'text'); el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('class', 'map__lbl'); el.textContent = t; if (t === 'Las Rozas') el.setAttribute('text-anchor', 'end'); pinBox.appendChild(el); });
+  PLACES.forEach((pl, i) => {
+    const g = document.createElementNS(SVGNS, 'g');
+    g.setAttribute('class', `pin c-${pl.t}-hi`); g.setAttribute('transform', `translate(${pl.xy[0]} ${pl.xy[1]})`);
+    g.dataset.i = i; g.dataset.k = pl.k;
+    g.innerHTML = '<circle class="pin__ring" r="9"/><circle class="pin__ring pin__ring--2" r="9"/><circle class="pin__dot" r="5"/>';
+    pinBox.appendChild(g);
+  });
+  placeBox.innerHTML = PLACES.map((pl, i) => `<li><button type="button" class="place-btn c-${pl.t}-hi" data-i="${i}" data-k="${pl.k}"><i></i><span><b>${esc(pl.name)}</b><small>${esc(pl.where)} · ${esc(pl.d)}</small></span></button></li>`).join('');
+  const selectPlace = i => {
+    $$('.pin').forEach(p => p.classList.toggle('is-on', p.dataset.i === String(i)));
+    $$('.place-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i === String(i))));
+  };
+  placeBox.addEventListener('click', e => { const b = e.target.closest('.place-btn'); if (b) selectPlace(b.dataset.i); });
+  pinBox.addEventListener('click', e => { const g = e.target.closest('.pin'); if (g) selectPlace(g.dataset.i); });
+  $$('#map-kinds button').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k;
+    $$('#map-kinds button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $$('.pin, .place-btn').forEach(el => el.classList.toggle('is-dim', k !== 'all' && el.dataset.k !== k));
+  }));
+
+  /* ── Effects: scroll progress, card spotlight, count-up ── */
+  const prog = $('#progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${h > 0 ? (scrollY / h).toFixed(4) : 0})`;
+  }, { passive: true });
+  $$('.line, .read, .pilot, .ev, .tech').forEach(el => el.classList.add('spot'));
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', e => {
+      const c = e.target.closest && e.target.closest('.spot'); if (!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+  const countUp = el => {
+    const txt = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null; if (!txt) return;
+    const m = txt.nodeValue.match(/^(\D*)([\d.]+)(.*)$/); if (!m) return;
+    const end = parseInt(m[2].replace(/\./g, ''), 10), t0 = performance.now(), dur = 1400;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      txt.nodeValue = m[1] + v.toLocaleString('es-ES').replace(/\u00a0/g, '.') + m[3];
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!reduce) {
+    const cio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } }), { threshold: .6 });
+    $$('.goal b, .line__n').forEach(el => cio.observe(el));
+  }
 
   /* ── Header, menu, reveals ───────────────────────── */
   const bar = $('#bar'), stage = $('#stage');

@@ -231,12 +231,14 @@ function start() {
     draw();
   }
 
+  let time = 0, last = performance.now(), running = false, visible = true;
+
   // ── Focus from the page's technology control ──
   const target = new THREE.Vector4(1, 1, 1, 1);
   const setFocus = f => {
     const lo = 0.22;
     target.set(f === 'all' || f === 'web3' ? 1 : lo, f === 'all' || f === 'ia' ? 1 : lo, f === 'all' || f === 'q' ? 1 : lo, 1);
-    if (W.reduce) { uniforms.uFocus.value.copy(target); draw(); }
+    if (W.reduce) { uniforms.uFocus.value.copy(target); requestAnimationFrame(draw); }
   };
   addEventListener('waiq:focus', e => setFocus(e.detail));
   setFocus(document.documentElement.dataset.focus || 'all');
@@ -266,7 +268,6 @@ function start() {
 
   // ── Scroll timeline ──
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  let time = 0, last = performance.now(), running = false, visible = true;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!W.reduce) time += dt;
@@ -285,7 +286,7 @@ function start() {
 
     const heroOff = 1 - ss(0.12, 0.34, p);
     const endLift = ss(0.7, 0.86, p);
-    if (portrait) { group.position.set(0, 1.12 * heroOff + 0.75 * endLift + 0.7 * split, 0); group.scale.setScalar(0.86 + 0.18 * endLift); }
+    if (portrait) { group.position.set(0, 1.45 * heroOff + 0.75 * endLift + 0.7 * split, 0); group.scale.setScalar(0.86 + 0.18 * endLift); }
     else { group.position.set(1.25 * heroOff, 0.28 * endLift, 0); group.scale.setScalar(1.08 + 0.1 * endLift - 0.1 * split); }
 
     const cy = (portrait ? 0.35 : 0.6) * (1 - front);

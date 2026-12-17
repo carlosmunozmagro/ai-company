@@ -561,3 +561,67 @@ dialog::backdrop { background: rgba(7,10,16,.6); backdrop-filter: blur(4px); }
 .read__spin { transform-origin: 0 0; animation: orb 14s linear infinite; }
 @media (max-width: 760px) { .news__orb { width: 140px; height: 140px; opacity: .3; } .read__art { width: 200px; } }
 @media (prefers-reduced-motion: reduce) { .read__spin { animation: none; } }
+
+/* Same as prefers-reduced-motion, for the on-page "Animaciones" switch */
+:root[data-motion="off"] .stage { height: auto; }
+:root[data-motion="off"] .stage__sticky { position: relative; height: auto; min-height: 100svh; }
+:root[data-motion="off"] .beat { transition: none; }
+:root[data-motion="off"] .reveal { opacity: 1; transform: none; transition: none; }
+:root[data-motion="off"] .btn,:root[data-motion="off"] .tech,:root[data-motion="off"] .read { transition: none; }
+:root[data-motion="off"] .track__thumb { transition: opacity .2s; }
+:root[data-motion="off"] .sec--night::before,:root[data-motion="off"] .sec--band::after,:root[data-motion="off"] .news__orb,:root[data-motion="off"] .news__live::before,:root[data-motion="off"] .map__fig::after,:root[data-motion="off"] .pin__ring { animation: none; }
+:root[data-motion="off"] .sec__head.reveal:not(.is-in) h2 { filter: none; letter-spacing: normal; }
+:root[data-motion="off"] .read__spin { animation: none; }
+
+/* ── Round 5: the five patterns (mirror, highlighter 60-30-10, front/middle/back, motion with a job, free sample) ──
+   One action colour (--cta) only on buttons and links; everything else neutral. Technology colours stay only as
+   small identifying dots and in the diagnostic result. */
+:root { --cta: #2563EB; --cta-dark: #1D4FC4; --cta-hi: #8AB4FF; }
+::selection { background: var(--ink); }
+.btn--solid { background: var(--cta); color: #fff; }
+.btn--solid:hover { background: var(--cta-dark); }
+.btn--lift { box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 14px 30px -12px rgba(37,99,235,.75), 0 4px 10px -4px rgba(0,0,0,.35); }
+.btn--solid::after, .btn--light::after { display: none; }
+.label, .sec--night .label { color: var(--ink-soft); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.sec--night .label, .sec--band .label { color: var(--on-dark-soft); }
+.hero-h span { color: inherit; }
+.line__k, .line:nth-child(1) .line__k { color: var(--ink-soft); }
+.sub i { background: var(--ink); box-shadow: none; }
+.progress { background: currentColor; opacity: .35; box-shadow: none; }
+.spot::after { display: none; }
+.news__list a, .partner__go, .map__cta a, .rgpd a, .check a { color: var(--cta); }
+.sec--night .news__list a { color: var(--cta-hi); }
+.news__live { background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.news__live::before { background: #fff; animation: none; }
+.route-chip { color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.place-btn[aria-pressed="true"], .place-btn:hover { border-color: var(--ink); box-shadow: 0 10px 26px -18px rgba(14,18,24,.5); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--cta); box-shadow: 0 0 0 3px rgba(37,99,235,.18); }
+.check input { accent-color: var(--cta); }
+/* Back layer: still, soft and neutral. Only one thing moves per screen. */
+.sec--night::before, .sec--band::after { animation: none; opacity: .28; }
+.sec--band { background-image: none; }
+.map__fig::before { background: radial-gradient(50% 45% at 55% 55%, rgba(120,150,200,.18), transparent 70%); }
+.map__fig::after { display: none; }
+.pin__ring { animation: none; opacity: 0; }
+.pin.is-on .pin__ring { animation: ring 2.6s ease-out infinite; }
+.news__orb, .read__spin { animation: none; }
+.sec__head.reveal:not(.is-in) h2 { filter: none; letter-spacing: normal; }
+.reveal { transition-duration: .45s, .5s; }
+/* Hero: one clear action */
+.hero-cta { align-items: center; gap: 18px; }
+.hero-alt { color: var(--on-dark); font-weight: 600; font-size: 15.5px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.35); }
+.hero-alt:hover { text-decoration-color: currentColor; }
+.hero-note { margin-top: 14px; font-size: 13.5px; color: var(--on-dark-soft); }
+/* Front layer: the free diagnostic breaks the edge between the 3D stage and the content */
+#tecnologias { position: relative; z-index: 2; }
+.bridge { position: relative; margin: calc(-1 * clamp(72px, 10vw, 140px) - 56px) 0 clamp(56px, 7vw, 88px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px;
+  padding: clamp(20px, 2.6vw, 30px) clamp(22px, 3vw, 36px); border-radius: 22px; background: #fff;
+  box-shadow: 0 1px 0 var(--line), 0 40px 70px -30px rgba(7,10,16,.55), 0 10px 24px -12px rgba(7,10,16,.25); }
+.bridge b { display: block; font: 700 clamp(1.2rem, 2vw, 1.5rem)/1.2 var(--f-display); letter-spacing: -.01em; }
+.bridge span { display: block; margin-top: 6px; color: var(--ink-soft); font-size: 15.5px; max-width: 52ch; }
+/* Motion switch in the footer */
+.motion-btn { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; opacity: .85; }
+.motion-btn:hover { opacity: 1; }
+.motion-btn:disabled { cursor: default; opacity: .6; }
+:root[data-motion="off"] .bridge { margin-top: calc(-1 * clamp(72px, 10vw, 140px)); }
+@media (max-width: 760px) { :root[data-motion="off"] .bridge { margin-top: -64px; } }

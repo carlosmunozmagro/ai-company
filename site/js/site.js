@@ -4,7 +4,10 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sysReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userOff = false; try { userOff = localStorage.getItem('waiq-motion') === 'off'; } catch (e) {}
+  const reduce = sysReduce || userOff;
+  if (reduce) document.documentElement.dataset.motion = 'off';
   const TECH = { web3: 'Web3', ia: 'IA', q: 'Cuántica', all: 'Varias' };
 
   /* ── Content ─────────────────────────────────────── */
@@ -272,7 +275,7 @@
       <svg class="news__orb" viewBox="-40 -40 80 80" aria-hidden="true"><g fill="none" stroke-width="1.4"><ellipse rx="30" ry="11" stroke="#4CC3E6"/><ellipse rx="30" ry="11" stroke="#A190FF" transform="rotate(60)"/><ellipse rx="30" ry="11" stroke="#FF6275" transform="rotate(-60)"/></g><circle r="5" fill="#78AEEA"/></svg>
       <p class="news__meta"><span class="news__live">Próximamente</span>${esc(lead.when)} · ${esc(lead.where)}</p>
       <h3>${esc(lead.title)}</h3><p>${esc(lead.text)}</p>
-      <div class="news__act"><button class="btn btn--light" type="button" id="news-go">Reserva tu plaza</button><small>${esc(lead.tag)}</small></div>
+      <div class="news__act"><button class="btn btn--solid btn--lift" type="button" id="news-go">Reserva tu plaza</button><small>${esc(lead.tag)}</small></div>
     </article>
     <ol class="news__list">${rest.map(n => `<li class="spot reveal"><p class="news__meta">${esc(n.when)}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><a href="${n.href}">${esc(n.cta)} <span aria-hidden="true">→</span></a></li>`).join('')}</ol>`;
 
@@ -303,6 +306,7 @@
     $$('.pin').forEach(p => p.classList.toggle('is-on', p.dataset.i === String(i)));
     $$('.place-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i === String(i))));
   };
+  selectPlace(0);
   placeBox.addEventListener('click', e => { const b = e.target.closest('.place-btn'); if (b) selectPlace(b.dataset.i); });
   pinBox.addEventListener('click', e => { const g = e.target.closest('.pin'); if (g) selectPlace(g.dataset.i); });
   $$('#map-kinds button').forEach(b => b.addEventListener('click', () => {
@@ -340,6 +344,15 @@
   if (!reduce) {
     const cio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } }), { threshold: .6 });
     $$('.goal b, .line__n').forEach(el => cio.observe(el));
+  }
+
+  /* ── Motion switch: respects the device setting, and lets anyone turn animations off ── */
+  const mb = $('#motion-btn');
+  if (sysReduce) { mb.textContent = 'Animaciones: reducidas por tu dispositivo'; mb.disabled = true; mb.setAttribute('aria-pressed', 'true'); }
+  else {
+    mb.textContent = userOff ? 'Animaciones: desactivadas' : 'Animaciones: activadas';
+    mb.setAttribute('aria-pressed', String(userOff));
+    mb.addEventListener('click', () => { try { localStorage.setItem('waiq-motion', userOff ? 'on' : 'off'); } catch (e) {} location.reload(); });
   }
 
   /* ── Header, menu, reveals ───────────────────────── */

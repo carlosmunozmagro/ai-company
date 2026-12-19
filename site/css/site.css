@@ -625,3 +625,40 @@ dialog::backdrop { background: rgba(7,10,16,.6); backdrop-filter: blur(4px); }
 .motion-btn:disabled { cursor: default; opacity: .6; }
 :root[data-motion="off"] .bridge { margin-top: calc(-1 * clamp(72px, 10vw, 140px)); }
 @media (max-width: 760px) { :root[data-motion="off"] .bridge { margin-top: -64px; } }
+
+/* ── Round 6: cofinancing logos in the hero, three advisory services, 2027 activities ── */
+.cofin { display: inline-flex; align-items: center; gap: 16px; margin-top: 26px; padding: 10px 18px 10px 16px; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); max-width: 100%; }
+.cofin__t { font: 600 11px/1.25 var(--f-text); letter-spacing: .04em; text-transform: uppercase; color: #3B4250; max-width: 92px; }
+.cofin img { height: 46px; width: auto; display: block; }
+.cofin .cofin__fe { height: 22px; }
+.lines--3 .line, .lines--3 .line:nth-child(1), .lines--3 .line:nth-child(2) { grid-column: span 4; }
+.lines--3 .line:nth-child(1) { background: var(--paper); color: inherit; }
+.lines--3 .line:nth-child(2) { background: var(--night); color: var(--on-dark); }
+.lines--3 .line:nth-child(2) p, .lines--3 .line:nth-child(2) .line__list li { color: var(--on-dark-soft); }
+.lines--3 .line:nth-child(2) .line__k { color: var(--cta-hi); }
+.lines--3 .line__k { color: var(--cta); }
+.line__list { list-style: none; display: grid; gap: 8px; margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+.lines--3 .line:nth-child(2) .line__list { border-color: rgba(255,255,255,.14); }
+.line__list li { position: relative; padding-left: 18px; font-size: 14.5px; color: var(--ink-soft); }
+.line__list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--cta); }
+.lines--3 .line:nth-child(2) .line__list li::before { background: var(--cta-hi); }
+.also { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 12px; margin-top: 20px; align-items: stretch; }
+.also__h { display: grid; align-content: center; gap: 4px; padding: 18px 4px; }
+.also__h b { font: 750 1.35rem/1.1 var(--f-display); }
+.also__h span { font-size: 14px; color: var(--ink-soft); }
+.also__i { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--white); text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+.also__i:hover { border-color: var(--cta); transform: translateY(-2px); }
+.also__i b { font: 750 2.4rem/1 var(--f-display); color: var(--cta); letter-spacing: -.03em; }
+.also__i span { font-weight: 600; font-size: 15.5px; display: grid; gap: 2px; }
+.also__i small { font-weight: 400; font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 960px) { .lines--3 .line, .lines--3 .line:nth-child(1), .lines--3 .line:nth-child(2) { grid-column: span 12; } .also { grid-template-columns: 1fr; } .also__h { padding: 8px 0 0; } }
+@media (max-width: 600px) { .cofin { gap: 10px; margin-top: 18px; padding: 8px 12px; } .cofin__t { font-size: 9.5px; max-width: 70px; } .cofin img { height: 34px; } .cofin .cofin__fe { height: 16px; } }
+:root[data-motion="off"] .also__i:hover { transform: none; }
+.lines--3 .line:nth-child(1), .lines--3 .line:nth-child(3) { background: var(--white); border: 1px solid var(--line); }
+.lines--3 .line:nth-child(1) p { color: var(--ink-soft); }
+.lines--3 .line:nth-child(1) .line__k { color: var(--cta); }
+.line__list { padding-left: 0; margin-left: 0; }
+.cofin { gap: 20px; padding: 12px 22px 12px 18px; }
+.cofin img { height: 62px; }
+.cofin .cofin__fe { height: 30px; }
+@media (max-width: 600px) { .cofin { gap: 12px; padding: 9px 14px; } .cofin img { height: 44px; } .cofin .cofin__fe { height: 20px; } }

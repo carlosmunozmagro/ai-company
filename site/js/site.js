@@ -25,10 +25,7 @@
     { k: 'jornada', t: ['ia', 'q'], when: 'Septiembre 2027', where: 'Madrid', title: 'Jornada: salud y biotecnología', desc: 'Protección de desarrollos biotecnológicos y tecnologías aplicadas a la salud.' },
     { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Septiembre 2027', where: 'Híbrido', title: 'Encuentro Internacional WAIQ', desc: 'Conexión con entidades europeas e internacionales del ecosistema de PI.' },
     { k: 'seminario', t: ['ia'], when: 'Noviembre 2027', where: 'Híbrido', title: 'Ética por diseño e IA responsable', desc: 'Auditorías, sesgo y certificación conforme al AI Act.' },
-    { k: 'piloto', t: ['web3', 'ia'], when: 'Noviembre 2027', where: 'Madrid', title: 'Presentación de los pilotos WAIQ', desc: 'Identidad DID/VC y evaluación ética del AI Act, presentadas a empresas.' },
-    { k: 'guia', t: ['ia'], when: 'Noviembre 2027', where: 'Acceso abierto', title: 'Guía: IA ética y evaluación de riesgos', desc: 'Protocolo de auditoría para pymes, casos prácticos y checklist de conformidad con el AI Act.' },
-    { k: 'guia', t: ['web3'], when: '2028', where: 'Acceso abierto', title: 'Guía: identidad descentralizada y Web3 responsable', desc: 'DID/VC en la práctica, RGPD en blockchain y gobernanza de DAOs.' },
-    { k: 'guia', t: ['q'], when: 'En preparación', where: 'Acceso abierto', title: 'Guía: tecnologías cuánticas en la Comunidad de Madrid', desc: 'Patentes cuánticas, secretos empresariales y transferencia universidad-empresa.' }
+    { k: 'piloto', t: ['web3', 'ia'], when: 'Noviembre 2027', where: 'Madrid', title: 'Presentación de los pilotos WAIQ', desc: 'Identidad DID/VC y evaluación ética del AI Act, presentadas a empresas.' }
   ];
   const KIND = { seminario: 'Formación', jornada: 'Jornada', piloto: 'Piloto', guia: 'Guía' };
 
@@ -197,7 +194,7 @@
 
   /* ── Diagnostic ──────────────────────────────────── */
   const dForm = $('#diag-form');
-  const PROF = [['A', 'Orientación general'], ['B', 'Asesoramiento especializado'], ['C', 'Mentoría avanzada']];
+  const PROF = [['A', 'Plataforma de consultas'], ['B', 'Consultas e informes'], ['C', 'Mentoría e informes']];
   let route = null;
   const diagnose = () => {
     const v = Object.fromEntries(new FormData(dForm));
@@ -218,7 +215,7 @@
     if (sem) items.push(['Seminario: ' + sem.title, ' (' + sem.when + ').']);
     if (v.need === 'learn' || v.stage === 'idea') items.push(['Escuela de Verano WAIQ', ', julio de 2027, presencial en Madrid.']);
     if (v.who === 'inv') items.push(['Transferencia universidad-empresa', ' y comité de enlace con la industria.']);
-    if (t !== 'q' && (v.need === 'comply' || v.need === 'protect')) items.push([t === 'web3' ? 'Piloto de identidad DID/VC' : 'Guía: IA ética y evaluación de riesgos', ', en acceso abierto.']);
+    if (t !== 'q' && (v.need === 'comply' || v.need === 'protect')) items.push([t === 'web3' ? 'Piloto de identidad DID/VC' : 'Piloto de evaluación ética para el AI Act', ', noviembre de 2027.']);
     const who = { startup: 'Startup', pyme: 'Pyme', empresa: 'Empresa en crecimiento', inv: 'Investigador o universidad' }[v.who];
     $('#r-prof').textContent = 'Perfil ' + PROF[lvl][0];
     $('#r-prof-t').textContent = PROF[lvl][1];

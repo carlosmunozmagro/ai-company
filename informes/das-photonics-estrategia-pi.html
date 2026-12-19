@@ -223,14 +223,35 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 @media (max-width:900px){.svc{grid-template-columns:1fr}.acts{grid-template-columns:1fr}}
 @media (max-width:600px){.act{grid-template-columns:1fr;gap:6px}.pills{margin-top:28px}.svc__card{padding:26px 22px}}
 @media print{.pills{display:none}.svc__card,.act{break-inside:avoid}.svc__card--hi{box-shadow:none}}
+.techs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.techs span{font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;color:#fff}
+.tq{background:#B00E28}.tia{background:#5A3FD0}.tw3{background:#07708F}
+.cover .tq{background:#FF627533;color:#FFB3BD;box-shadow:inset 0 0 0 1px #FF627566}
+.cover .tia{background:#A190FF33;color:#CFC6FF;box-shadow:inset 0 0 0 1px #A190FF66}
+.cover .tw3{background:#4CC3E633;color:#A8E6F7;box-shadow:inset 0 0 0 1px #4CC3E666}
+.techs--sm{gap:5px;margin:4px 0 6px}
+.techs--sm span{font-size:10.5px;padding:2px 8px;letter-spacing:.03em}
+.card .techs--sm{margin:-6px 0 10px}
+.tech3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcard{border-radius:22px;padding:28px;background:var(--paper);position:relative;overflow:hidden}
+.tcard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.tcard--q{--c:#B00E28}.tcard--ia{--c:#5A3FD0}.tcard--w3{--c:#07708F}
+.tcard__k{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.tcard h3{font-size:30px;margin-bottom:10px}
+.tcard>p{font-size:15px;color:#333b48;margin-bottom:18px}
+.tcard .ticks li{font-size:15px}
+.tcard .ticks li::before{border-color:var(--c);background:radial-gradient(circle,var(--c) 0 3px,transparent 3.5px)}
+@media (max-width:900px){.tech3{grid-template-columns:1fr}}
+@media print{.tcard{break-inside:avoid}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 64"><g fill="none" stroke-width="2.6"><ellipse cx="32" cy="32" rx="28" ry="10" stroke="#4CC3E6"/><ellipse cx="32" cy="32" rx="28" ry="10" stroke="#A190FF" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="10" stroke="#FF6275" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="5.5" fill="#78AEEA"/></symbol></svg><header class="cover">
   <div class="wrap">
     <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span><b class="m">MADRID</b><b class="n">TERRITORIO WAIQ</b><b class="p">by PONS</b></span></div>
     <p class="kicker">Propuesta para DAS Photonics · Programa 2027</p>
-    <h1>Estrategia y protección de vuestra tecnología cuántica</h1>
-    <p class="lead">Os acompañamos durante 2027 en todo lo relacionado con la propiedad industrial: resolvemos vuestras dudas, os asignamos un mentor y elaboramos los informes que necesitáis para proteger y rentabilizar lo que estáis creando.</p>
+    <h1>Estrategia y protección de vuestra tecnología</h1>
+    <p class="techs"><span class="tq">Cuántica</span><span class="tia">Inteligencia artificial</span><span class="tw3">Web3</span></p>
+    <p class="lead">Os acompañamos durante 2027 en la propiedad industrial y la regulación de las tres tecnologías que están transformando vuestro sector: resolvemos vuestras dudas, os asignamos un mentor y elaboramos los informes que necesitáis para proteger y rentabilizar lo que estáis creando.</p>
     <nav class="pills" aria-label="Secciones">
-      <a href="#servicios">Servicios</a><a href="#por-que">Por qué ahora</a><a href="#plan">Plan 2027</a><a href="#actividades">Cursos, jornadas y pilotos</a><a href="#empezar">Empezar</a>
+      <a href="#servicios">Servicios</a><a href="#tecnologias">Cuántica · IA · Web3</a><a href="#por-que">Por qué ahora</a><a href="#plan">Plan 2027</a><a href="#actividades">Cursos, jornadas y pilotos</a><a href="#empezar">Empezar</a>
     </nav>
   </div>
   <svg class="cover__orb" viewBox="-40 -40 80 80" aria-hidden="true"><g fill="none" stroke-width=".9"><ellipse rx="30" ry="11" stroke="#4CC3E6"/><ellipse rx="30" ry="11" stroke="#A190FF" transform="rotate(60)"/><ellipse rx="30" ry="11" stroke="#FF6275" transform="rotate(-60)"/></g><circle r="4.5" fill="#78AEEA"/></svg>
@@ -240,8 +261,8 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 <section class="sec" id="servicios">
   <div class="wrap">
     <p class="label">Lo que os ofrecemos</p>
-    <h2>Tres servicios de propiedad industrial para tecnologías cuánticas</h2>
-    <p class="intro">Un equipo de PONS IP especializado en patentes, secretos empresariales y regulación de tecnologías cuánticas e IA, a vuestra disposición durante todo 2027.</p>
+    <h2>Tres servicios de propiedad industrial para cuántica, IA y Web3</h2>
+    <p class="intro">Un equipo de PONS IP especializado en patentes, secretos empresariales y regulación de tecnologías cuánticas, inteligencia artificial y Web3, a vuestra disposición durante todo 2027.</p>
     <div class="svc">
       <article class="svc__card">
         <span class="svc__n">01</span>
@@ -255,6 +276,7 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
           <li>¿Quién es titular de lo desarrollado en un contrato con la ESA?</li>
           <li>¿Necesitamos autorización de exportación para patentar fuera?</li>
           <li>¿Nos afecta el Reglamento de IA en una versión civil del producto?</li>
+          <li>¿Cómo protegemos un sistema de trazabilidad con blockchain?</li>
         </ul>
       </article>
       <article class="svc__card svc__card--hi">
@@ -265,6 +287,8 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
         <p class="svc__k">Temas de la mentoría</p>
         <ul class="ticks">
           <li>Estrategia de patentes para la fuente cuántica y la QKD</li>
+          <li>Protección del procesado de señal con IA y cumplimiento del Reglamento de IA</li>
+          <li>Web3: trazabilidad y credenciales verificables en la cadena de suministro</li>
           <li>Qué patentar, qué guardar como secreto y cuándo publicar</li>
           <li>Protocolo de secretos empresariales (Ley 1/2019)</li>
           <li>Política de propiedad industrial dentro de EM&amp;E</li>
@@ -280,7 +304,7 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
         <ul class="reps">
           <li><b>Auditoría de cartera</b><span>Qué tenéis protegido, quién es titular y qué falta.</span></li>
           <li><b>Patentabilidad</b><span>Si una invención es nueva e inventiva y cómo reivindicarla.</span></li>
-          <li><b>Vigilancia tecnológica</b><span>Qué patentan competidores y centros en QKD y fotónica.</span></li>
+          <li><b>Vigilancia tecnológica</b><span>Qué patentan competidores en cuántica, IA y Web3.</span></li>
           <li><b>Libertad de operación</b><span>Si podéis vender sin infringir patentes ajenas.</span></li>
           <li><b>Valorización y financiación</b><span>Valor de los activos, incentivos fiscales y ayudas.</span></li>
         </ul>
@@ -289,11 +313,53 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
   </div>
 </section>
 
-<section class="sec sec--white" id="por-que">
+<section class="sec sec--white" id="tecnologias">
+  <div class="wrap">
+    <p class="label">Tres tecnologías, un mismo acompañamiento</p>
+    <h2>Qué podemos hacer en cada tecnología para DAS Photonics</h2>
+    <div class="tech3">
+      <article class="tcard tcard--q">
+        <span class="tcard__k">Computación y comunicaciones cuánticas</span>
+        <h3>Cuántica</h3>
+        <p>Vuestra fuente cuántica para QKDSat es el activo más valioso y el más urgente de proteger.</p>
+        <ul class="ticks">
+          <li>Familia de patentes sobre la fuente y sus mecanismos de seguridad</li>
+          <li>Secreto empresarial para calibración y cualificación espacial</li>
+          <li>Vigilancia de patentes QKD y criptografía post-cuántica</li>
+          <li>Licencias para redes terrestres y EuroQCI</li>
+        </ul>
+      </article>
+      <article class="tcard tcard--ia">
+        <span class="tcard__k">Inteligencia artificial</span>
+        <h3>IA</h3>
+        <p>El procesado de señal para guerra electrónica y la clasificación de emisores pueden incorporar aprendizaje automático.</p>
+        <ul class="ticks">
+          <li>Patentes de métodos con IA que tienen efecto técnico</li>
+          <li>Protección de modelos, código y datos de entrenamiento</li>
+          <li>Diagnóstico del Reglamento de IA para las versiones civiles</li>
+          <li>Ética y gobernanza de la IA en productos de uso dual</li>
+        </ul>
+      </article>
+      <article class="tcard tcard--w3">
+        <span class="tcard__k">Web3 e identidad digital</span>
+        <h3>Web3</h3>
+        <p>La cadena de suministro espacial y de defensa exige demostrar el origen y la integridad de cada componente.</p>
+        <ul class="ticks">
+          <li>Trazabilidad de componentes con credenciales verificables</li>
+          <li>Protección de soluciones blockchain y contratos inteligentes</li>
+          <li>Licencias de código abierto y derechos sobre los datos</li>
+          <li>Acceso al piloto WAIQ de identidad descentralizada</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="por-que">
   <div class="wrap two">
     <div>
       <p class="label">Por qué ahora</p>
-      <h2>Vuestra tecnología cuántica está lista; la protección tiene que ir por delante</h2>
+      <h2>Vuestra tecnología está lista; la protección tiene que ir por delante</h2>
       <p>La fuente de pulsos débiles que habéis desarrollado para la misión QKDSat de la ESA ha completado su cualificación en 2026. Es el paso previo al mercado, y el momento en el que más conviene proteger.</p>
       <ul class="facts">
         <li><b>Mercado competido</b><span>La distribución cuántica de claves supone más del 78 % de las patentes cuánticas del sector espacial, y las solicitudes crecieron un 400 % en cinco años (EPO, ESA y ESPI).</span></li>
@@ -308,27 +374,28 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
         <li>Ninguna patente pública localizada sobre la fuente cuántica</li>
         <li>Know-how de fabricación y cualificación espacial que merece protección como secreto</li>
         <li>Oportunidades de licencia en redes QKD terrestres y EuroQCI</li>
+        <li>Software de procesado de señal que puede incorporar IA y merece protección propia</li>
       </ul>
       <small>Análisis preliminar con información pública. Lo confirmaremos con vosotros en la primera sesión.</small>
     </aside>
   </div>
 </section>
 
-<section class="sec" id="plan">
+<section class="sec sec--white" id="plan">
   <div class="wrap">
     <p class="label">Plan 2027</p>
     <h2>Cómo trabajaremos con vosotros durante el año</h2>
     <ol class="road">
       <li><span class="road__q">Enero – marzo</span><h3>Arranque y diagnóstico</h3><p>Sesión inicial y acuerdo de confidencialidad. Mentor asignado. Apertura de la plataforma de consultas. <b>Informe de auditoría de cartera.</b></p></li>
-      <li><span class="road__q">Abril – junio</span><h3>Estrategia de protección</h3><p>Mentorías sobre la fuente cuántica. <b>Informe de patentabilidad</b> de las invenciones prioritarias. Protocolo de secreto.</p></li>
-      <li><span class="road__q">Julio – septiembre</span><h3>Mercado y competidores</h3><p><b>Informe de vigilancia tecnológica</b> en QKD y fotónica. <b>Libertad de operación</b> para Europa y EE. UU.</p></li>
-      <li><span class="road__q">Octubre – diciembre</span><h3>Valor y siguiente paso</h3><p><b>Informe de valorización y financiación.</b> Hoja de ruta de propiedad industrial para 2028.</p></li>
+      <li><span class="road__q">Abril – junio</span><h3>Estrategia de protección</h3><p>Mentorías sobre la fuente cuántica y el software con IA. <b>Informe de patentabilidad</b> de las invenciones prioritarias. Protocolo de secreto.</p></li>
+      <li><span class="road__q">Julio – septiembre</span><h3>Mercado y competidores</h3><p><b>Informe de vigilancia tecnológica</b> en cuántica, IA y Web3. Diagnóstico de riesgo del Reglamento de IA. <b>Libertad de operación</b> para Europa y EE. UU.</p></li>
+      <li><span class="road__q">Octubre – diciembre</span><h3>Valor y siguiente paso</h3><p><b>Informe de valorización y financiación.</b> Estudio de un piloto Web3 de trazabilidad. Hoja de ruta para 2028.</p></li>
     </ol>
     <p class="note">La plataforma de consultas está abierta durante todo el año.</p>
   </div>
 </section>
 
-<section class="sec sec--white" id="actividades">
+<section class="sec" id="actividades">
   <div class="wrap">
     <p class="label">Además, en 2027</p>
     <h2>Cursos, jornadas y pilotos demostrativos</h2>
@@ -336,32 +403,33 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 
     <h3 class="act__h">Cursos y seminarios</h3>
     <div class="acts">
-      <article class="act act--hi"><p class="act__when">Julio 2027<small>Híbrido</small></p><div><h4>¿Cómo identificar y proteger los activos WAIQ?</h4><p>Patentes cuánticas, secretos empresariales y licencias.</p><span class="act__tag">Recomendado</span></div></article>
-      <article class="act act--hi"><p class="act__when">Julio 2027<small>Presencial · Madrid</small></p><div><h4>Escuela de Verano WAIQ</h4><p>Casos prácticos de cuántica, IA y Web3, laboratorio cuántico en la nube y mentoría con expertos.</p><span class="act__tag">Recomendado</span></div></article>
-      <article class="act"><p class="act__when">Marzo 2027<small>Híbrido</small></p><div><h4>La convergencia que viene</h4><p>Visión tecnológica, jurídica, ética y de propiedad intelectual de Web3, IA y cuántica.</p></div></article>
-      <article class="act"><p class="act__when">Ene – feb 2027<small>Híbrido</small></p><div><h4>Inteligencia artificial: gobierno, riesgos y PI</h4><p>El Reglamento de IA en detalle y la propiedad intelectual en IA.</p></div></article>
-      <article class="act"><p class="act__when">Septiembre 2027<small>Híbrido</small></p><div><h4>Convergencia industria-academia</h4><p>Casos reales, modelos de colaboración y Horizonte Europa.</p></div></article>
-      <article class="act"><p class="act__when">Noviembre 2027<small>Híbrido</small></p><div><h4>Ética por diseño e IA responsable</h4><p>Auditorías, sesgo y certificación conforme al Reglamento de IA.</p></div></article>
+      <article class="act act--hi"><p class="act__when">Ene – feb 2027<small>Híbrido</small></p><div><h4>Inteligencia artificial: gobierno, riesgos y PI</h4><span class="techs techs--sm"><span class="tia">IA</span></span><p>El Reglamento de IA en detalle y la propiedad intelectual en IA.</p><span class="act__tag">Recomendado</span></div></article>
+      <article class="act"><p class="act__when">Marzo 2027<small>Híbrido</small></p><div><h4>La convergencia que viene</h4><span class="techs techs--sm"><span class="tq">Cuántica</span><span class="tia">IA</span><span class="tw3">Web3</span></span><p>Visión tecnológica, jurídica, ética y de propiedad intelectual de Web3, IA y cuántica.</p></div></article>
+      <article class="act act--hi"><p class="act__when">Junio 2027<small>Híbrido</small></p><div><h4>Web3, identidad y gobernanza</h4><span class="techs techs--sm"><span class="tw3">Web3</span></span><p>Identidad descentralizada, credenciales verificables, RGPD en blockchain y MiCA.</p><span class="act__tag">Recomendado</span></div></article>
+      <article class="act act--hi"><p class="act__when">Julio 2027<small>Híbrido</small></p><div><h4>¿Cómo identificar y proteger los activos WAIQ?</h4><span class="techs techs--sm"><span class="tq">Cuántica</span><span class="tia">IA</span><span class="tw3">Web3</span></span><p>Patentes en cuántica, IA y Web3, secretos empresariales y licencias.</p><span class="act__tag">Recomendado</span></div></article>
+      <article class="act act--hi"><p class="act__when">Julio 2027<small>Presencial · Madrid</small></p><div><h4>Escuela de Verano WAIQ</h4><span class="techs techs--sm"><span class="tq">Cuántica</span><span class="tia">IA</span><span class="tw3">Web3</span></span><p>Casos prácticos de cuántica, IA y Web3, laboratorio cuántico en la nube y mentoría con expertos.</p><span class="act__tag">Recomendado</span></div></article>
+      <article class="act"><p class="act__when">Septiembre 2027<small>Híbrido</small></p><div><h4>Convergencia industria-academia</h4><span class="techs techs--sm"><span class="tq">Cuántica</span><span class="tia">IA</span><span class="tw3">Web3</span></span><p>Casos reales, modelos de colaboración y Horizonte Europa.</p></div></article>
+      <article class="act"><p class="act__when">Noviembre 2027<small>Híbrido</small></p><div><h4>Ética por diseño e IA responsable</h4><span class="techs techs--sm"><span class="tia">IA</span></span><p>Auditorías, sesgo y certificación conforme al Reglamento de IA.</p></div></article>
     </div>
 
     <h3 class="act__h">Jornadas</h3>
     <div class="acts">
-      <article class="act act--hi"><p class="act__when">Enero 2027<small>Fundación PONS · Madrid</small></p><div><h4>Presentación oficial de Madrid Territorio WAIQ</h4><p>Servicios, calendario 2027, pilotos y red de colaboradores.</p><span class="act__tag">Recomendado</span></div></article>
-      <article class="act act--hi"><p class="act__when">Junio 2027<small>Madrid</small></p><div><h4>Jornada del sector industrial y manufacturero</h4><p>Innovación, patentes y cuántica en la industria.</p><span class="act__tag">Recomendado</span></div></article>
-      <article class="act act--hi"><p class="act__when">Septiembre 2027<small>Híbrido</small></p><div><h4>Encuentro Internacional WAIQ</h4><p>Conexión con entidades europeas e internacionales del ecosistema de propiedad intelectual.</p><span class="act__tag">Recomendado</span></div></article>
-      <article class="act"><p class="act__when">Abril 2027<small>Madrid</small></p><div><h4>Jornada del sector tecnológico y startups</h4><p>Innovadores, corporaciones, inversores y propiedad intelectual.</p></div></article>
+      <article class="act act--hi"><p class="act__when">Enero 2027<small>Fundación PONS · Madrid</small></p><div><h4>Presentación oficial de Madrid Territorio WAIQ</h4><span class="techs techs--sm"><span class="tq">Cuántica</span><span class="tia">IA</span><span class="tw3">Web3</span></span><p>Servicios, calendario 2027, pilotos y red de colaboradores.</p><span class="act__tag">Recomendado</span></div></article>
+      <article class="act"><p class="act__when">Abril 2027<small>Madrid</small></p><div><h4>Jornada del sector tecnológico y startups</h4><span class="techs techs--sm"><span class="tq">Cuántica</span><span class="tia">IA</span><span class="tw3">Web3</span></span><p>Innovadores, corporaciones, inversores y propiedad intelectual.</p></div></article>
+      <article class="act act--hi"><p class="act__when">Junio 2027<small>Madrid</small></p><div><h4>Jornada del sector industrial y manufacturero</h4><span class="techs techs--sm"><span class="tq">Cuántica</span><span class="tia">IA</span></span><p>Innovación, patentes, IA y cuántica en la industria.</p><span class="act__tag">Recomendado</span></div></article>
+      <article class="act act--hi"><p class="act__when">Septiembre 2027<small>Híbrido</small></p><div><h4>Encuentro Internacional WAIQ</h4><span class="techs techs--sm"><span class="tq">Cuántica</span><span class="tia">IA</span><span class="tw3">Web3</span></span><p>Conexión con entidades europeas e internacionales del ecosistema de propiedad intelectual.</p><span class="act__tag">Recomendado</span></div></article>
     </div>
 
     <h3 class="act__h">Pilotos demostrativos</h3>
     <div class="grid2">
-      <article class="card"><span class="num">Noviembre 2027 · Web3</span><h3>Identidad descentralizada</h3><p>Sistema para emitir y verificar certificados digitales con estándares W3C, en código abierto. Aplicable a la trazabilidad de componentes en la cadena de suministro espacial.</p></article>
-      <article class="card"><span class="num">Noviembre 2027 · IA</span><h3>Evaluación ética para el Reglamento de IA</h3><p>Herramienta abierta para clasificar sistemas de IA por nivel de riesgo y documentar obligaciones. Útil para las versiones civiles de vuestros productos.</p></article>
+      <article class="card"><span class="num">Noviembre 2027</span><span class="techs techs--sm"><span class="tw3">Web3</span></span><h3>Identidad descentralizada</h3><p>Sistema para emitir y verificar certificados digitales con estándares W3C, en código abierto. Aplicable a la trazabilidad de componentes en la cadena de suministro espacial.</p></article>
+      <article class="card"><span class="num">Noviembre 2027</span><span class="techs techs--sm"><span class="tia">IA</span></span><h3>Evaluación ética para el Reglamento de IA</h3><p>Herramienta abierta para clasificar sistemas de IA por nivel de riesgo y documentar obligaciones. Útil para las versiones civiles de vuestros productos.</p></article>
     </div>
     <p class="note">Ambos pilotos se presentan en una jornada abierta a empresas en noviembre de 2027.</p>
   </div>
 </section>
 
-<section class="sec" id="empezar">
+<section class="sec sec--white" id="empezar">
   <div class="wrap two">
     <div>
       <p class="label">Condiciones</p>
@@ -378,7 +446,7 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
   </div>
 </section>
 
-<section class="sec sec--white" id="anexo">
+<section class="sec" id="anexo">
   <div class="wrap">
     <p class="label">Anexo · Análisis preliminar</p>
     <h2>Vuestros activos y cómo protegerlos</h2>
@@ -392,6 +460,7 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
         <tr><td><b>Enlaces y transpondedores fotónicos de RF</b></td><td>Patente selectiva tras estudio de libertad de operación</td><td><span class="pri pri--mid">Media</span></td></tr>
         <tr><td><b>Receptores fotónicos de guerra electrónica</b></td><td>Patente con revisión de interés para la defensa, o secreto</td><td><span class="pri pri--mid">Media</span></td></tr>
         <tr><td><b>Software, IA y bases de datos de señales</b></td><td>Derechos de autor, secreto y patente si hay efecto técnico</td><td><span class="pri pri--mid">Media</span></td></tr>
+        <tr><td><b>Trazabilidad Web3 de componentes</b><small>Credenciales verificables, blockchain</small></td><td>Patente si hay solución técnica; política de código abierto</td><td><span class="pri pri--lo">A valorar</span></td></tr>
         <tr><td><b>Marca DAS Photonics y productos</b></td><td>Marca de la UE e internacional</td><td><span class="pri pri--mid">Media</span></td></tr>
       </tbody>
     </table></div>

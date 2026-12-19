@@ -63,23 +63,73 @@
   /* ── Agenda ──────────────────────────────────────── */
   let kind = 'all';
   const evBox = $('#events');
+  const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  EVENTS.forEach(e => { e.id = slug(e.title); });
+  const tone = e => e.t.length === 1 ? e.t[0] : 'all';
+  const monOf = w => w.replace(/\s*\d{4}$/, '').split('–').map(x => x.trim().slice(0, 3).toUpperCase()).join('–');
+  const tagsOf = e => e.t.length === 3 ? `<span class="t c-all">Web3 · IA · Cuántica</span>` : e.t.map(t => `<span class="t c-${t}">${TECH[t]}</span>`).join('');
+  const orb = e => `<svg class="evc__art" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke-width="1.4"><ellipse class="o-web3${e.t.includes('web3') ? '' : ' is-dim'}" rx="52" ry="18"/><ellipse class="o-ia${e.t.includes('ia') ? '' : ' is-dim'}" rx="52" ry="18" transform="rotate(60)"/><ellipse class="o-q${e.t.includes('q') ? '' : ' is-dim'}" rx="52" ry="18" transform="rotate(-60)"/></g><circle r="6" class="o-core"/></svg>`;
   evBox.innerHTML = EVENTS.map((e, i) => {
     if (e.k !== 'seminario' && e.k !== 'jornada') return '';
-    const signup = e.k === 'seminario' || e.k === 'jornada';
-    const btn = signup
-      ? `<button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button>`
-      : `<a class="btn btn--line btn--sm" href="#${e.k === 'piloto' ? 'pilotos' : 'noticias'}">Más información</a>`;
-    const tags = e.t.length === 3 ? `<span class="t c-all">Web3 · IA · Cuántica</span>` : e.t.map(t => `<span class="t c-${t}">${TECH[t]}</span>`).join('');
-    return `<article class="ev" data-k="${e.k}" data-t="${e.t.join(' ')}">
-      <p class="ev__when">${esc(e.when)}<small>${esc(e.where)}</small></p>
-      <div><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p><div class="ev__meta"><span>${KIND[e.k]}</span>${tags}</div></div>
-      ${btn}</article>`;
+    const yr = (e.when.match(/\d{4}/) || [''])[0];
+    return `<article class="evc tone-${tone(e)}" id="ev-${e.id}" data-k="${e.k}" data-t="${e.t.join(' ')}">
+      <div class="evc__top">${orb(e)}<span class="evc__kind">${KIND[e.k]}</span><p class="evc__date"><b>${esc(monOf(e.when))}</b><span>${esc(yr)}</span></p></div>
+      <div class="evc__body"><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p>
+        <p class="evc__where">${esc(e.where)}</p><div class="ev__meta">${tagsOf(e)}</div></div>
+      <div class="evc__act"><button class="btn btn--solid btn--sm" type="button" data-inv="${i}">Ver invitación</button><button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button></div>
+    </article>`;
   }).join('') + '<p class="empty" id="ev-empty" hidden>No hay actividades con este filtro. Prueba con otra tecnología o tipo.</p>';
+
+  /* Invitations: one per event, linkable as #invitacion/<slug> */
+  const PROG = {
+    seminario: ['Bienvenida y presentación del programa', 'Ponencias de expertos en propiedad industrial y regulación', 'Casos prácticos y debate', 'Preguntas y certificado de asistencia'],
+    jornada: ['Bienvenida institucional', 'Mesas de expertos y casos de éxito', 'Presentación de los servicios WAIQ', 'Networking con empresas, centros e inversores']
+  };
+  const inv = $('#inv');
+  let invEv = null;
+  const invURL = e => location.href.split('#')[0] + '#invitacion/' + e.id;
+  const openInv = (e, push) => {
+    invEv = e;
+    const card = $('#inv-card');
+    card.className = 'inv__card tone-' + tone(e);
+    $$('.inv__art ellipse', card).forEach(el => { const t = el.getAttribute('class').split(' ')[0].replace('o-', ''); el.classList.toggle('is-dim', !e.t.includes(t)); });
+    $('#inv-k').textContent = e.k === 'jornada' ? 'Te invitamos a la jornada' : 'Te invitamos al seminario';
+    $('#inv-t').textContent = e.title;
+    $('#inv-d').textContent = e.desc;
+    $('#inv-when').innerHTML = `${esc(e.when)}<small>Día y hora por confirmar</small>`;
+    $('#inv-where').textContent = e.where;
+    $('#inv-tech').innerHTML = `<span class="ev__meta">${tagsOf(e)}</span>`;
+    $('#inv-prog').innerHTML = PROG[e.k].map(x => `<li>${esc(x)}</li>`).join('');
+    $('#inv-ok').textContent = '';
+    if (push) history.replaceState(null, '', '#invitacion/' + e.id);
+    if (inv.showModal && !inv.open) inv.showModal();
+  };
+  const closeInv = () => { if (inv.open) inv.close(); };
+  inv.addEventListener('close', () => { if (location.hash.indexOf('#invitacion/') === 0) history.replaceState(null, '', location.pathname + location.search + '#eventos'); });
+  inv.addEventListener('click', e => { if (e.target === inv) closeInv(); });
+  $('#inv-x').addEventListener('click', closeInv);
+  $('#inv-share').addEventListener('click', async () => {
+    if (!invEv) return;
+    const url = invURL(invEv), ok = $('#inv-ok');
+    try {
+      if (navigator.share) { await navigator.share({ title: invEv.title, text: 'Invitación · Madrid Territorio WAIQ', url }); return; }
+      await navigator.clipboard.writeText(url); ok.textContent = 'Enlace copiado. Pégalo en un correo o mensaje.';
+    } catch (err) { if (err && err.name === 'AbortError') return; ok.textContent = 'Copia este enlace: ' + url; }
+  });
+  const fromHash = () => {
+    const m = location.hash.match(/^#invitacion\/([\w-]+)/); if (!m) return;
+    const e = EVENTS.find(x => x.id === m[1]); if (e) openInv(e, false);
+  };
+  window.addEventListener('hashchange', fromHash);
+  evBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-inv]'); if (!b) return;
+    openInv(EVENTS[+b.dataset.inv], true);
+  });
 
   const applyAgenda = () => {
     const f = root.dataset.focus;
     let n = 0;
-    $$('.ev', evBox).forEach(el => {
+    $$('.evc', evBox).forEach(el => {
       const ok = (kind === 'all' || el.dataset.k === kind) && (f === 'all' || el.dataset.t.split(' ').includes(f));
       el.hidden = !ok; if (ok) n++;
     });
@@ -162,6 +212,8 @@
     const ev = EVENTS[+b.dataset.signup];
     goForm(ev.k === 'jornada' ? 'jornada' : 'curso', ev.title);
   });
+  $('#inv-go').addEventListener('click', () => { const e = invEv; closeInv(); if (e) goForm(e.k === 'jornada' ? 'jornada' : 'curso', e.title); });
+  fromHash();
 
   function showErr(el, on) {
     const err = $('#e-' + el.id); if (!err) return;

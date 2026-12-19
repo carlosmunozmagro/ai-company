@@ -7,6 +7,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else 'territorio-waiq.html'
 rd = lambda p: open(os.path.join(root, p), encoding='utf-8').read()
 def b64(p, m): return f"data:{m};base64," + base64.b64encode(open(os.path.join(root, p), 'rb').read()).decode()
 h, css = rd('index.html'), rd('css/site.css')
+h = h.replace('?v=8"', '"')
 for f in ('archivo', 'geist'):
     css = css.replace(f'url("../assets/fonts/{f}.woff2")', 'url("' + b64(f'assets/fonts/{f}.woff2', 'font/woff2') + '")')
 h = re.sub(r'<link rel="preload"[^>]*>\n', '', h)

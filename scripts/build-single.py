@@ -7,7 +7,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else 'territorio-waiq.html'
 rd = lambda p: open(os.path.join(root, p), encoding='utf-8').read()
 def b64(p, m): return f"data:{m};base64," + base64.b64encode(open(os.path.join(root, p), 'rb').read()).decode()
 h, css = rd('index.html'), rd('css/site.css')
-h = h.replace('?v=8"', '"')
+h = re.sub(r'\?v=\d+"', '"', h)
 for f in ('archivo', 'geist'):
     css = css.replace(f'url("../assets/fonts/{f}.woff2")', 'url("' + b64(f'assets/fonts/{f}.woff2', 'font/woff2') + '")')
 h = re.sub(r'<link rel="preload"[^>]*>\n', '', h)
@@ -27,6 +27,8 @@ gl = '(function(){"use strict";\nconst THREE=(function(){\n' + three + '\n})();\
 js = rd('js/site.js')
 assert '</script' not in js + gl
 h = h.replace('<script src="js/site.js" defer></script>', '<script>\n' + js + '\n</script>')
+aid = rd('js/aid.js'); assert '</script' not in aid
+h = h.replace('<script src="js/aid.js" defer></script>', '<script>\n' + aid + '\n</script>')
 h = h.replace('<script type="module" src="js/hero3d.js"></script>', '<script>\n' + gl + '\n</script>')
 assert 'src="js/' not in h and 'assets/fonts' not in h
 open(out, 'w', encoding='utf-8').write(h)

@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=9">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -311,8 +311,10 @@
           <svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round"><path d="M60 150 A140 140 0 0 1 120 55" stroke="#4CC3E6"/><path d="M135 46 A140 140 0 0 1 265 46" stroke="#A190FF"/><path d="M280 55 A140 140 0 0 1 340 150" stroke="#FF6275"/></g><path d="M200 140 L250 70" stroke="#EEF1F6" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="140" r="8" fill="#EEF1F6"/><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="60" y="164">Mínimo</text><text x="200" y="12">Limitado · Alto</text><text x="340" y="164">Inaceptable</text></g></svg>
           <span class="pilot__k">Piloto 02 · IA · Noviembre 2027</span>
           <h3>Evaluación ética para el AI Act</h3>
-          <p>Herramienta de autoevaluación para que una pyme clasifique sus sistemas de IA por nivel de riesgo y documente sus obligaciones, paso a paso.</p>
+          <p>Herramienta de autoevaluación para que tu empresa sepa en qué nivel de riesgo del AI Act está su sistema de IA, qué obligaciones tiene y qué madurez tiene su gobernanza de la IA.</p>
           <ul><li>Cuestionario de riesgo y protocolo de conformidad</li><li>Licencia abierta CC-BY, en PDF y web</li><li>Manual de implementación</li><li>Validada con al menos cuatro empresas</li></ul>
+          <a class="btn btn--solid pilot__go" href="#piloto-ia">Haz la evaluación ahora <span aria-hidden="true">→</span></a>
+          <p class="pilot__note">Versión preliminar disponible: 7 bloques, 15 minutos e informe en PDF.</p>
         </article>
       </div>
     </div>
@@ -483,7 +485,281 @@
   </div>
 </dialog>
 
-<script src="js/site.js?v=8" defer></script>
-<script type="module" src="js/hero3d.js?v=8"></script>
+<div class="aid" id="aid" data-webhook="" data-formato="json" data-campana="territorio-waiq" hidden role="dialog" aria-modal="true" aria-labelledby="aid-title">
+  <header class="aid__top">
+    <div class="aid__brand">
+      <svg class="aid__logo" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="2"><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#4CC3E6"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#A190FF" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#FF6275" transform="rotate(-60 20 20)"/></g><circle cx="20" cy="20" r="3" fill="#EEF1F6"/></svg>
+      <span><small>Territorio WAIQ · Piloto 02 · IA</small><b>Evaluación ética para el AI Act</b></span>
+    </div>
+    <button class="aid__x" id="aid-x" type="button"><span>Volver a la web</span> <span aria-hidden="true">✕</span></button>
+  </header>
+  <div class="aid__bar" aria-hidden="true"><div id="barra"></div></div>
+
+  <div class="aid__scroll" id="aid-scroll">
+    <!-- PORTADA -->
+    <section class="aid-hero" id="portada">
+      <div class="aid-hero__in">
+        <div>
+          <span class="label">Piloto 02 · Autodiagnóstico de IA</span>
+          <h2 id="aid-title">¿Usa tu empresa la IA con las garantías que ya exige Europa?</h2>
+          <p>Las empresas y los centros de investigación de la Comunidad de Madrid ya usan la IA para atender a clientes, programar, analizar datos o crear contenidos. El Reglamento europeo de IA (AI Act) fija obligaciones según el riesgo de cada sistema, y los clientes empiezan a preguntar cómo se usa la IA en lo que reciben.</p>
+          <p>Esta herramienta responde a dos preguntas: <b>dónde queda tu sistema de IA en el Reglamento</b> y <b>qué madurez tiene tu organización para usar la IA con control</b>. No hace falta conocimiento técnico ni jurídico: cada pregunta se explica con ejemplos y, si dudas, puedes marcar «No estoy seguro».</p>
+          <div class="aid-datos">
+            <div><b>7</b>bloques de preguntas</div>
+            <div><b>15 min</b>de dedicación</div>
+            <div><b>PDF</b>informe al terminar</div>
+          </div>
+          <div class="aid-hero__go">
+            <button class="btn aid-btn" id="btnEmpezar" type="button">Empezar la evaluación</button>
+            <button class="btn btn--line" id="btnRetomar" type="button" hidden>Retomar donde lo dejé</button>
+          </div>
+          <p class="aid-priv">Tus respuestas se guardan solo en este navegador. No se envía nada.</p>
+        </div>
+        <div class="aid-pir" aria-label="Niveles de riesgo del Reglamento de IA">
+          <div class="nivel n0">Prohibido<small>art. 5</small></div>
+          <div class="nivel n1">Alto riesgo<small>Anexos I y III</small></div>
+          <div class="nivel n2">Riesgo limitado<small>transparencia, art. 50</small></div>
+          <div class="nivel n3">Riesgo mínimo<small>buenas prácticas voluntarias</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASISTENTE -->
+    <div class="aid-app" id="app">
+      <aside class="aid-rail no-print">
+        <ol id="rail">
+          <li data-p="1">Tu sistema</li>
+          <li data-p="2">Tu papel</li>
+          <li data-p="3">Usos prohibidos</li>
+          <li data-p="4">Productos regulados</li>
+          <li data-p="5">Decisiones sobre personas</li>
+          <li data-p="6">Transparencia</li>
+          <li data-p="7">Tu organización</li>
+          <li data-p="8">Resultado</li>
+        </ol>
+        <p class="aid-guard">Tus respuestas se guardan solo en este navegador.</p>
+      </aside>
+
+      <main class="aid-main">
+      <!-- 1 -->
+      <section class="paso" id="paso1">
+        <span class="paso__n">Bloque 1 de 7</span>
+        <h3>Tu sistema, en pocas palabras</h3>
+        <p class="intro">Empecemos por lo básico: qué hace el sistema, quién lo usa y con qué piezas está construido.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Las piezas con las que está montado el sistema no cambian su nivel de riesgo, pero sí determinan quién responde de qué, qué contratos conviene revisar y qué activos de tu empresa merece la pena proteger.</p></details>
+        <div class="dos">
+          <div class="campo"><label for="fEmpresa">Empresa o entidad</label><input id="fEmpresa" autocomplete="organization" placeholder="Razón social"></div>
+          <div class="campo"><label for="fSistema">Nombre del sistema o proyecto</label><input id="fSistema" placeholder="P. ej.: asistente de atención al cliente"></div>
+        </div>
+        <div class="campo"><label for="qDesc">¿Qué hace el sistema y para quién?</label>
+          <textarea id="qDesc" placeholder="Cuéntalo como se lo contarías a un cliente. P. ej.: «Responde las consultas de nuestros clientes en la web a partir de nuestros manuales de producto»."></textarea></div>
+        <div class="campo"><label for="qUsuarios">¿Quién lo utiliza?</label>
+          <select id="qUsuarios"><option value="">Elige una opción</option><option>Solo personal interno</option><option>Clientes y usuarios profesionales</option><option>Público general</option></select></div>
+        <h4>¿Cómo está construido? Marca todo lo que aplique</h4>
+        <label class="op"><input type="checkbox" id="qArqAPI"><span>Usa por dentro modelos de otras empresas (ChatGPT, Claude, Gemini…)<em>La aplicación envía las consultas a uno de estos modelos y muestra la respuesta con su diseño. Es el caso más habitual.</em></span></label>
+        <label class="op"><input type="checkbox" id="qArqRAG"><span>Consulta documentación propia de la empresa para responder<em>Manuales, contratos, fichas de producto o bases de datos internas.</em></span></label>
+        <label class="op"><input type="checkbox" id="qArqPrompt"><span>Lleva instrucciones propias que definen su comportamiento<em>Reglas del tipo «responde siempre como agente de nuestra marca» o «no des nunca consejo médico».</em></span></label>
+        <label class="op"><input type="checkbox" id="qArqFT"><span>Tu equipo técnico ha reentrenado o ajustado un modelo de terceros con datos propios<em>No es lo mismo que darle documentos para consultar: aquí se modifica el modelo. Si dudas, pregunta a tu equipo técnico si han hecho «fine-tuning».</em></span></label>
+        <label class="op"><input type="checkbox" id="qArqProp"><span>Habéis desarrollado un modelo propio desde cero<em>Poco frecuente: requiere un equipo de ciencia de datos y entrenar con grandes volúmenes de datos.</em></span></label>
+        <label class="op neutra"><input type="checkbox" id="qArqNS"><span>No lo sé</span></label>
+        <p class="error" id="err1" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ir="0">Volver al inicio</button><button class="btn aid-btn" type="button" data-sig="1">Continuar</button></div>
+      </section>
+
+      <!-- 2 -->
+      <section class="paso" id="paso2">
+        <span class="paso__n">Bloque 2 de 7</span>
+        <h3>¿Qué papel juega tu empresa?</h3>
+        <p class="intro">El Reglamento no pregunta solo qué hace el sistema, sino quién lo ha creado, quién lo ofrece y quién lo usa. Elige la opción que mejor describa tu caso.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Quien crea u ofrece el sistema («proveedor») asume las obligaciones más exigentes; quien lo usa en su negocio («responsable del despliegue») tiene otras más ligeras. Dos matices importantes: usarlo solo dentro de la empresa ya cuenta como ponerlo en servicio, y vender con tu marca una tecnología ajena te convierte en proveedor aunque no hayas programado nada.</p></details>
+        <label class="op"><input type="radio" name="qRol" value="Proveedor"><span>Lo hemos desarrollado (o encargado) y lo ofrecemos o usamos bajo nuestro nombre o marca<em>Lo venden nuestros comerciales, o nuestra plantilla lo usa como herramienta propia de la casa.</em></span></label>
+        <label class="op"><input type="radio" name="qRol" value="Responsable del despliegue"><span>Usamos en nuestro negocio un sistema contratado a otra empresa<em>Un software de recursos humanos con IA, un chatbot de un proveedor, una herramienta de mercado usada tal cual.</em></span></label>
+        <label class="op"><input type="radio" name="qRol" value="Importador / distribuidor"><span>Importamos o revendemos el sistema de otra empresa, sin modificarlo y con su marca<em>Distribuimos en España el software de un fabricante extranjero.</em></span></label>
+        <label class="op neutra"><input type="radio" name="qRol" value=""><span>No lo tengo claro</span></label>
+        <div class="subbloque">
+          <label class="op"><input type="checkbox" id="qArt25"><span>Además, hemos modificado a fondo un sistema ajeno, le hemos dado un uso distinto del previsto o lo vendemos con nuestra marca<em>Compramos un chatbot genérico y lo comercializamos como «Asistente MiEmpresa», o usamos una herramienta de análisis de texto para puntuar candidatos.</em></span></label>
+        </div>
+        <p class="error" id="err2" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="2">Atrás</button><button class="btn aid-btn" type="button" data-sig="2">Continuar</button></div>
+      </section>
+
+      <!-- 3 -->
+      <section class="paso" id="paso3">
+        <span class="paso__n">Bloque 3 de 7</span>
+        <h3>Usos prohibidos</h3>
+        <p class="intro">El Reglamento prohíbe nueve usos concretos de la IA: ocho desde febrero de 2025 y uno más desde el 2 de diciembre de 2026. Son casos poco frecuentes, pero conviene descartarlos siempre. ¿Hace tu sistema alguna de estas cosas?</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Si apareciera alguno de estos usos no hablaríamos de adaptación, sino de revisarlo con prioridad. Ante la duda, márcalo: es mejor revisar un falso positivo que pasar algo por alto.</p></details>
+        <label class="op"><input type="checkbox" class="qProh"><span>Influye en las decisiones de las personas con técnicas ocultas o engañosas que pueden perjudicarlas<em>Mecanismos que empujan a comprar o decidir sin que la persona sea consciente.</em></span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Se aprovecha de la edad, discapacidad o situación económica de las personas<em>Sistemas dirigidos a mayores o menores que condicionan sus decisiones aprovechando su vulnerabilidad.</em></span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Puntúa a las personas por su comportamiento general y las trata peor por ello<em>Negar un servicio por conductas que no tienen relación con ese servicio.</em></span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Predice si una persona cometerá un delito solo a partir de su perfil o personalidad</span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Crea bases de datos de caras descargando imágenes de internet o de cámaras de forma masiva</span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Detecta emociones de empleados, candidatos o estudiantes<em>Analizar la cara o la voz en videollamadas para medir el ánimo o la motivación de la plantilla (salvo motivos médicos o de seguridad).</em></span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Deduce de rasgos físicos la raza, ideas políticas, religión, afiliación sindical u orientación sexual</span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Identifica a personas en tiempo real en espacios públicos con fines policiales</span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Genera, o puede generar, imágenes o vídeos íntimos de personas reales sin su consentimiento, o material de abuso sexual infantil<em>Alcanza también a herramientas de imagen o vídeo no diseñadas para ello si ese resultado es razonablemente previsible. Prohibido desde el 2 de diciembre de 2026.</em></span></label>
+        <div class="sep"></div>
+        <label class="op neutra"><input type="checkbox" id="qProhNinguna"><span>Ninguna de estas</span></label>
+        <label class="op neutra"><input type="checkbox" id="qProhNS"><span>No estoy seguro</span></label>
+        <p class="error" id="err3" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="3">Atrás</button><button class="btn aid-btn" type="button" data-sig="3">Continuar</button></div>
+      </section>
+
+      <!-- 4 -->
+      <section class="paso" id="paso4">
+        <span class="paso__n">Bloque 4 de 7</span>
+        <h3>¿Forma parte de un producto regulado?</h3>
+        <p class="intro">Si la IA cumple una función de seguridad en un producto físico que ya pasa controles europeos, hereda la categoría de alto riesgo. Si tu sistema es software de gestión, atención al cliente u oficina, este bloque normalmente no te aplica.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>El Anexo I del Reglamento es una lista cerrada de productos. En los del primer grupo el Reglamento se aplica directamente; en los del segundo (transporte y, desde la reforma de julio de 2026, maquinaria) sus exigencias llegarán a través de la normativa propia de cada sector. Además, solo cuenta la IA que cumple una función de seguridad: no la que se limita a ayudar al usuario, optimizar el rendimiento, mejorar la eficiencia, automatizar tareas, aportar comodidad o hacer control de calidad.</p></details>
+        <label class="op"><input type="checkbox" id="qAnexo1"><span>Sanidad y otros productos industriales: la IA cumple una función de seguridad (o es el producto mismo) y el producto requiere certificación por un tercero<em>Productos sanitarios, diagnóstico in vitro, juguetes, ascensores, embarcaciones de recreo, equipos ATEX, radioeléctricos o a presión, teleféricos, EPI o aparatos de gas. Por ejemplo: el software que interpreta imágenes en un dispositivo de diagnóstico médico.</em></span></label>
+        <label class="op"><input type="checkbox" id="qAnexo1B"><span>Maquinaria y transporte: la IA cumple una función de seguridad en máquinas, vehículos, aeronaves, trenes o equipos marinos<em>Máquinas (Reglamento 2023/1230), vehículos de motor, de dos o tres ruedas, agrícolas y forestales, aviación civil, equipos marinos o sistemas ferroviarios. Por ejemplo: la visión artificial que detiene una máquina al detectar una mano.</em></span></label>
+        <div class="campo campo--mt"><label for="qProdReg">Si has marcado alguna, ¿de qué producto se trata? (opcional)</label><input id="qProdReg" placeholder="P. ej.: módulo de visión de una cortadora industrial"></div>
+        <div class="sep"></div>
+        <label class="op neutra"><input type="checkbox" id="qA1Ninguna"><span>No, no forma parte de ninguno de estos productos</span></label>
+        <label class="op neutra"><input type="checkbox" id="qA1NoSeg"><span>Va en uno de estos productos, pero no cumple una función de seguridad<em>Solo asiste al usuario, optimiza el rendimiento, automatiza o hace control de calidad.</em></span></label>
+        <label class="op neutra"><input type="checkbox" id="qA1NS"><span>No estoy seguro</span></label>
+        <p class="error" id="err4" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="4">Atrás</button><button class="btn aid-btn" type="button" data-sig="4">Continuar</button></div>
+      </section>
+
+      <!-- 5 -->
+      <section class="paso" id="paso5">
+        <span class="paso__n">Bloque 5 de 7</span>
+        <h3>¿Influye en decisiones importantes sobre personas?</h3>
+        <p class="intro">Europa considera de alto riesgo la IA que interviene en quién consigue un empleo, un crédito, una plaza o una prestación. La pregunta no es si usas IA en ese departamento, sino si el sistema decide o influye sobre personas concretas.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Un asistente que ayuda a recursos humanos a redactar ofertas de empleo no es de alto riesgo; uno que puntúa o filtra candidaturas, sí. Es el criterio que con más frecuencia sitúa a una empresa en la categoría de alto riesgo sin que lo sepa.</p></details>
+        <label class="op"><input type="checkbox" class="qA3"><span>Biometría: identifica a personas a distancia, las clasifica por rasgos sensibles o reconoce sus emociones<em>Control de acceso por reconocimiento facial.</em></span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Infraestructuras críticas: interviene en la seguridad del tráfico o de los suministros de agua, gas, calefacción, electricidad o redes digitales</span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Educación: decide admisiones, evalúa resultados o vigila exámenes<em>Corrección automática que determina la nota, o software antifraude en exámenes en línea.</em></span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Empleo: filtra candidaturas o influye en contrataciones, ascensos, despidos, reparto de tareas o evaluación de la plantilla<em>Un sistema que ordena o descarta currículos, o que evalúa el desempeño para decidir promociones.</em></span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Servicios esenciales: evalúa la solvencia para un crédito, fija precios de seguros de vida o salud, o decide sobre prestaciones públicas<em>Un modelo que decide si se concede un préstamo.</em></span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Actuación policial</span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Migración, asilo o control de fronteras</span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Justicia o procesos electorales</span></label>
+        <div class="sep"></div>
+        <label class="op neutra"><input type="checkbox" id="qA3Ninguna"><span>Ninguno de estos ámbitos</span></label>
+        <label class="op neutra"><input type="checkbox" id="qA3NS"><span>No estoy seguro</span></label>
+
+        <div class="subbloque" id="bloqueExc" hidden>
+          <h4>Una precisión sobre el ámbito que has marcado</h4>
+          <p class="intro">Operar en un ámbito sensible no siempre significa alto riesgo: si el sistema solo hace tareas auxiliares y la decisión sigue siendo de una persona, podría quedar fuera. ¿Alguna de estas frases describe lo que hace?</p>
+          <label class="op"><input type="checkbox" class="qExc"><span>Hace una tarea administrativa concreta y acotada<em>Clasifica expedientes por tipo, convierte documentos, detecta duplicados.</em></span></label>
+          <label class="op"><input type="checkbox" class="qExc"><span>Mejora algo que ya ha hecho antes una persona<em>Pule la redacción de un informe ya escrito.</em></span></label>
+          <label class="op"><input type="checkbox" class="qExc"><span>Avisa de desviaciones para que una persona las revise, sin sustituir su criterio</span></label>
+          <label class="op"><input type="checkbox" class="qExc"><span>Prepara la información que después valorará una persona<em>Agrupa y resume la documentación que examinará un comité.</em></span></label>
+          <label class="op"><input type="checkbox" id="qPerfiles"><span>El sistema puntúa, clasifica o predice características o comportamientos de personas concretas a partir de sus datos<em>Si marcas esta casilla, la excepción no es posible en ningún caso.</em></span></label>
+        </div>
+        <p class="error" id="err5" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="5">Atrás</button><button class="btn aid-btn" type="button" data-sig="5">Continuar</button></div>
+      </section>
+
+      <!-- 6 -->
+      <section class="paso" id="paso6">
+        <span class="paso__n">Bloque 6 de 7</span>
+        <h3>Transparencia con las personas</h3>
+        <p class="intro">Desde el 2 de agosto de 2026, si un sistema conversa con personas o genera contenido hay que decirlo, sea cual sea su nivel de riesgo. ¿Hace tu sistema alguna de estas cosas?</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Son las obligaciones más visibles del Reglamento: cualquiera puede comprobarlas con solo abrir la aplicación o ver un contenido. Afectan a la gran mayoría de chatbots, asistentes y herramientas de IA generativa. El único margen adicional es técnico: los sistemas ya comercializados antes de agosto de 2026 tienen hasta el 2 de diciembre de 2026 para implantar el marcado de contenidos.</p></details>
+        <label class="op"><input type="checkbox" class="qT50"><span>Conversa directamente con personas<em>El asistente de la web que responde a clientes, un agente telefónico, un chatbot interno.</em></span></label>
+        <label class="op"><input type="checkbox" class="qT50"><span>Genera textos, imágenes, audio o vídeo<em>Redacta publicaciones, crea imágenes para catálogos, genera locuciones.</em></span></label>
+        <label class="op"><input type="checkbox" class="qT50"><span>Crea o altera imágenes, voces o vídeos de personas reales, o publica textos informativos sin revisión humana</span></label>
+        <label class="op"><input type="checkbox" class="qT50"><span>Reconoce emociones o clasifica a personas por sus rasgos físicos</span></label>
+        <div class="subbloque">
+          <label class="op"><input type="checkbox" id="qGPAI"><span>Ofrecemos a otras empresas el propio modelo de IA para que construyan sobre él<em>Solo si tu empresa pone a disposición de terceros el modelo en sí, como hacen OpenAI o Anthropic. Usar esos modelos por dentro no es esto.</em></span></label>
+        </div>
+        <div class="sep"></div>
+        <label class="op neutra"><input type="checkbox" id="qT50Ninguna"><span>Ninguna de estas</span></label>
+        <p class="error" id="err6" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="6">Atrás</button><button class="btn aid-btn" type="button" data-sig="6">Continuar</button></div>
+      </section>
+
+      <!-- 7 GOBERNANZA -->
+      <section class="paso" id="paso7">
+        <span class="paso__n">Bloque 7 de 7</span>
+        <h3>¿Cómo gestiona tu organización la IA?</h3>
+        <p class="intro">El Reglamento se ocupa de cada sistema, pero el control de la IA se decide a nivel de organización. Estas doce preguntas repasan las medidas que distinguen a las empresas que usan la IA con garantías. Responde con sinceridad: el resultado solo lo ves tú.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>La mayoría de las empresas no tiene sistemas de alto riesgo, pero sí usa la IA a diario con información confidencial, código y contenidos que llevan su firma y que querrá proteger. Las medidas de gobernanza son las que permiten demostrar a un cliente, a un inversor o a una autoridad que ese uso está bajo control. Seguimos la metodología de PONS IP: cumplimiento, gobernanza y protección de activos.</p></details>
+        <div id="gqs"></div>
+        <p class="error" id="err7" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="7">Atrás</button><button class="btn aid-btn" type="button" data-sig="7">Ver mi resultado</button></div>
+      </section>
+
+      <!-- DATOS (solo si IT configura data-webhook) -->
+      <section class="paso" id="pasoD">
+        <span class="paso__n">Último paso</span>
+        <h3>Tu resultado está listo</h3>
+        <p class="intro">Dinos a quién lo entregamos. Verás el resultado en pantalla y podrás descargarlo en PDF. El equipo de PONS IP lo revisará y solo te contactará si lo pides.</p>
+        <div class="dos">
+          <div class="campo"><label for="lNombre">Nombre y apellidos</label><input id="lNombre" autocomplete="name"></div>
+          <div class="campo"><label for="lEmpresa">Empresa o entidad</label><input id="lEmpresa" autocomplete="organization"></div>
+          <div class="campo"><label for="lEmail">Correo electrónico profesional</label><input id="lEmail" type="email" autocomplete="email" inputmode="email"></div>
+          <div class="campo"><label for="lTel">Teléfono (opcional)</label><input id="lTel" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <label class="op"><input type="checkbox" id="lConsent"><span>He leído la <a id="lPriv" href="#privacidad" data-legal="privacidad">política de privacidad</a> y acepto que mis datos se traten para entregarme el resultado de esta evaluación y hacer su seguimiento.</span></label>
+        <label class="op"><input type="checkbox" id="lContacto"><span>Quiero que un consultor me contacte para comentar el resultado.</span></label>
+        <p class="nota-campo">Responsable: PONS IP, como Entidad de Enlace de la Innovación Tecnológica de la Comunidad de Madrid. Finalidad: entrega del resultado y seguimiento. Puedes ejercer tus derechos en la dirección indicada en la política de privacidad. [TEXTO PENDIENTE DE VALIDACIÓN POR LEGAL]</p>
+        <p class="error" id="errD" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ir="7">Atrás</button><button class="btn aid-btn" type="button" id="btnLead">Ver mi resultado</button></div>
+      </section>
+
+      <!-- 8 RESULTADO -->
+      <section class="paso" id="paso8">
+        <div class="impr-cab"><b>Territorio WAIQ · Evaluación ética para el AI Act</b><span id="imprDatos"></span></div>
+        <div class="res-cab">
+          <div>
+            <div class="res-etq" id="resEtq">Resultado de la evaluación</div>
+            <div id="resProv"></div>
+            <h3 class="res-clas" id="resClas" tabindex="-1"></h3>
+            <p class="res-just" id="resJust"></p>
+            <p class="res-rol" id="resRol"></p>
+          </div>
+          <div class="aid-pir aid-pir--res" id="pirRes">
+            <div class="nivel n0">Prohibido</div>
+            <div class="nivel n1">Alto riesgo</div>
+            <div class="nivel n2">Riesgo limitado</div>
+            <div class="nivel n3">Riesgo mínimo</div>
+          </div>
+        </div>
+
+        <div class="bloque-res"><h4>Madurez de la gobernanza de la IA en tu organización</h4>
+          <div class="gob-cab"><div class="gob-nivel" id="gobNivel"></div><p class="gob-txt" id="gobTxt"></p></div>
+          <div class="gob-pilares" id="gobPilares"></div>
+          <div id="gobGaps"></div>
+        </div>
+        <div class="bloque-res"><h4>Qué te exige ya el Reglamento, y qué llegará</h4><div id="resOblig"></div></div>
+        <div class="bloque-res" id="wrapPuntos"><h4>Aspectos que conviene revisar</h4><div id="resPuntos"></div></div>
+        <div class="bloque-res"><h4>Cómo te ayuda Territorio WAIQ</h4>
+          <p class="metodo">Trabajamos con la metodología de PONS IP, que aborda la IA desde tres frentes. Según tus respuestas, estos son los temas que conviene trabajar. Puedes hacerlo sin coste en el programa, con la <b>plataforma de asesoramiento</b>, las <b>mentorías</b> y los <b>informes</b>.</p>
+          <div class="servicios" id="resServ"></div>
+        </div>
+
+        <div class="cta-final">
+          <div><b>Hablemos de tu caso</b><p>Este resultado es un punto de partida. En una mentoría revisamos tus respuestas, confirmamos la clasificación y te proponemos una hoja de ruta para tu sistema.</p></div>
+          <button class="btn aid-btn" id="btnContacto" type="button">Solicitar asesoramiento</button>
+        </div>
+
+        <div class="nav nav--res no-print">
+          <button class="btn btn--line" type="button" data-ir="7">Revisar respuestas</button>
+          <div class="acciones">
+            <button class="btn btn--line" id="btnJson" type="button">Guardar respuestas (.json)</button>
+            <button class="btn btn--line" id="btnReiniciar" type="button">Empezar de nuevo</button>
+            <button class="btn aid-btn" id="btnPdf" type="button">Descargar informe (PDF)</button>
+          </div>
+        </div>
+        <p class="aviso">Este documento no es un dictamen ni una opinión jurídica sobre la calificación formal del sistema conforme al Reglamento (UE) 2024/1689 ni sobre las obligaciones que de ello derivan. Es un resultado orientativo, elaborado automáticamente a partir de las respuestas facilitadas por el propio usuario, que debe revisar y confirmar un profesional. Puede no ajustarse a la realidad si cambian la finalidad o el funcionamiento del sistema analizado, o la normativa aplicable.</p>
+
+        <div class="resumen-resp">
+          <h4>Anexo · Respuestas facilitadas</h4>
+          <table><thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead><tbody id="tablaResp"></tbody></table>
+        </div>
+      </section>
+      </main>
+    </div>
+  </div>
+  <div class="aid-toast" id="aid-toast" role="status"></div>
+</div>
+
+<script src="js/site.js?v=9" defer></script>
+<script src="js/aid.js?v=9" defer></script>
+<script type="module" src="js/hero3d.js?v=9"></script>
 </body>
 </html>

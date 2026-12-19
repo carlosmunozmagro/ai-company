@@ -392,7 +392,7 @@
   };
   if (!reduce) {
     const cio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } }), { threshold: .6 });
-    $$('.goal b, .line__n').forEach(el => cio.observe(el));
+    $$('.goal b, .line__n, .hero-stats b').forEach(el => cio.observe(el));
   }
 
   /* ── Motion switch: respects the device setting, and lets anyone turn animations off ── */

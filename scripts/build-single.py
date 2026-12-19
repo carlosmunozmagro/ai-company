@@ -12,6 +12,9 @@ for f in ('archivo', 'geist'):
 h = re.sub(r'<link rel="preload"[^>]*>\n', '', h)
 h = h.replace('<link rel="stylesheet" href="css/site.css">', '<style>\n' + css + '\n</style>')
 h = h.replace('href="assets/favicon.svg"', 'href="' + b64('assets/favicon.svg', 'image/svg+xml') + '"')
+MIME = {'svg': 'image/svg+xml', 'png': 'image/png', 'webp': 'image/webp'}
+for n, ext in set(re.findall(r'"assets/partners/([\w-]+)\.(svg|png|webp)"', h)):
+    h = h.replace(f'"assets/partners/{n}.{ext}"', '"' + b64(f'assets/partners/{n}.{ext}', MIME[ext]) + '"')
 for n in re.findall(r'"assets/logos/([\w-]+)\.webp"', h):
     h = h.replace(f'"assets/logos/{n}.webp"', '"' + b64(f'assets/logos/{n}.webp', 'image/webp') + '"')
 three = rd('vendor/three.module.min.js')
